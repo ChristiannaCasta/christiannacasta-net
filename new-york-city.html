@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>New York City — A Christmas Letter · Christianna Casta</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  /* v7 · TRUE FLAT COLORS: one flat metallic gold, no gradient text, no text shadows, no see-through */
+  /* v12 · TWO-GOLD LAW (her word, Dec 2, 2026): gold TEXT on light backgrounds is deep antique gold
+     #7A5C00 so it reads at phone size; gold ORNAMENT (frames, lines, rules, underlines) stays bright
+     metallic #B8860B; gold text over photographs is deepened one step to #A67C00. */
+  .gold-text { color:#7A5C00; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; }
+  .smallcaps-link { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#ffffff; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  /* ---------- quiet chrome ---------- */
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; height:1040px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(5,8,14,.42) 0%, rgba(5,8,14,0) 26%, rgba(5,8,14,0) 52%, rgba(5,8,14,.66) 100%); }
+  .hero .name { position:absolute; top:64px; left:0; right:0; text-align:center; white-space:nowrap;
+                font-family:'Cormorant',serif; font-size:70px; font-weight:700; color:#A67C00; -webkit-text-stroke:.6px #A67C00; letter-spacing:.14em; padding-left:.14em; }
+  .hero .low { position:absolute; left:0; right:0; bottom:80px; text-align:center; padding:0 80px; }
+  .hero h1 { font-family:'Cormorant',serif; font-weight:500; font-size:96px; line-height:1.03; color:#ffffff; letter-spacing:.01em; }
+  .hero .sub { margin-top:24px; font-style:italic; font-size:35px; color:#ffffff; }
+  .hero .cta { margin-top:38px; }
+  /* ---------- tartan divider ---------- */
+  .tartan { height:20px;
+            background:
+              repeating-linear-gradient(0deg, transparent 0 24px, rgba(124,18,32,.55) 24px 31px, transparent 31px 56px),
+              repeating-linear-gradient(90deg, transparent 0 24px, rgba(10,22,48,.55) 24px 31px, rgba(212,175,55,.30) 44px 46px, transparent 46px 56px),
+              linear-gradient(#16301f,#16301f); }
+  /* ---------- intro ---------- */
+  .intro { padding:96px 140px 88px; text-align:center; background:#ffffff; }
+  .intro p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .intro p em { color:#7A5C00; font-weight:600; }
+  /* ---------- section heads ---------- */
+  .band-head { text-align:center; padding:88px 120px 48px; }
+  .band-head h2 { margin-top:18px; font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; }
+  .band-head .rule { width:88px; height:2px; margin:28px auto 0; background:#B8860B; }
+  /* ---------- cultures ---------- */
+  .cultures { display:flex; gap:10px; padding:6px 22px 110px; }
+  .ccard { position:relative; width:180px; height:460px; overflow:hidden; background:#111; flex:none; }
+  .ccard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ccard .diptych { display:flex; flex-direction:column; height:100%; }
+  .ccard .diptych img { height:50%; }
+  .ccard .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(4,6,10,.78) 100%); }
+  .ccard .cap { position:absolute; left:0; right:0; bottom:26px; text-align:center; }
+  .ccard .cap .city { font-family:'Cormorant',serif; font-weight:500; font-size:36px; color:#ffffff; line-height:1.1; }
+  .ccard .cap .ctry { margin-top:8px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.32em; text-transform:uppercase; color:#ffffff; }
+  /* ---------- immersive features ---------- */
+  .feature { position:relative; height:880px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.62) 100%); }
+  .feature .tabs { position:absolute; top:42px; left:0; right:0; text-align:center; }
+  .feature .tabs span { display:inline-block; margin:0 6px; padding:11px 24px; border:1px solid rgba(255,255,255,.55);
+                        font-family:'Marcellus',serif; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:#fff;
+                        background:rgba(8,10,16,.28); }
+  .feature .tabs span.on { background:rgba(184,134,11,.28); border-color:#B8860B; color:#ffffff; }
+  .feature .low { position:absolute; left:0; right:0; bottom:72px; text-align:center; padding:0 100px; }
+  .feature h3 { font-family:'Cormorant',serif; font-weight:500; font-size:82px; color:#ffffff; }
+  .feature .sub { margin-top:16px; font-style:italic; font-size:34px; color:#ffffff; }
+  .feature .cta { margin-top:32px; }
+  /* ---------- meaning (editorial writing band) ---------- */
+  .meaning { padding:130px 150px 124px; text-align:center; background:#ffffff; }
+  .meaning .kicker-script { font-family:'Italianno',cursive; font-size:86px; line-height:1.15; color:#7A5C00; }
+  .meaning p { margin-top:32px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .meaning p:first-of-type { margin-top:38px; }
+  .meaning .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; }
+  /* ---------- writing placeholders ---------- */
+  .placeholder { padding:84px 170px 80px; text-align:center; background:#ffffff;
+                 border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .placeholder .num { width:60px; height:60px; margin:0 auto; border:2px solid #B8860B; border-radius:50%;
+                      font-family:'Marcellus',serif; font-size:32px; line-height:58px; color:#7A5C00; text-align:center; }
+  .placeholder .ptitle { margin-top:30px; font-family:'Marcellus',serif; font-size:28px; font-weight:600; letter-spacing:.4em;
+                         text-transform:uppercase; color:#101c30; padding-left:.4em; }
+  .placeholder .pline { margin-top:20px; font-style:italic; font-size:35px; font-weight:500; color:#7A5C00; }
+  /* ---------- favorites ---------- */
+  .favs { display:flex; flex-wrap:wrap; gap:14px; padding:6px 22px 110px; }
+  .fcard { width:296px; flex:none; background:#fff; border:1px solid #e9e4d8; }
+  .fcard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .fcard .body { padding:24px 18px 28px; text-align:center; }
+  .fcard .pname { font-family:'Cormorant',serif; font-weight:600; font-size:29px; line-height:1.25; color:#16233c; min-height:63px; }
+  .fcard .price { margin-top:10px; font-family:'Cormorant',serif; font-weight:700; font-size:27px; color:#7A5C00; }
+  .fcard .store { margin-top:10px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.3em; text-transform:uppercase; color:#5a6472; }
+  .fcard .thanks { margin-top:14px; font-style:italic; font-size:25px; color:#7A5C00; }
+  .fcard .shop { margin-top:16px; }
+  .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
+                   text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
+  .ccard, .fcard { border:5px solid #B8860B;
+                   outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                   box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .fcard { position:relative; }
+  .ccard::after, .fcard::after { content:""; position:absolute; inset:0; pointer-events:none;
+                   box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  /* ---------- footer ---------- */
+  footer { background:#0b1220; text-align:center; padding:88px 120px 66px; }
+  footer .tag { font-style:italic; font-weight:500; font-size:51px; color:#B8860B; }
+  footer .by { margin-top:24px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.22em; color:#e8e4da; }
+  footer .credits { margin-top:40px; font-size:23px; line-height:1.6; color:#7e8798; font-style:italic; }
+  /* ---------- v9 · The Casta Effect brand marks (flat true gold, existing styles only) ---------- */
+  .chrome .side .brand { color:#7A5C00; }
+  .brandseal { display:flex; align-items:center; justify-content:center; gap:28px;
+               padding:24px 140px 48px; background:#ffffff; }
+  .brandseal .bs-rule { width:88px; height:2px; background:#B8860B; flex:none; }
+  .brandseal .bs-word { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em;
+                        text-transform:uppercase; color:#7A5C00; padding-left:.42em; white-space:nowrap; }
+  a.ccard { display:block; text-decoration:none; cursor:pointer; }
+  .feature .brandmark { position:absolute; top:16px; left:0; right:0; text-align:center; z-index:3;
+                        font-family:'Marcellus',serif; font-size:16px; letter-spacing:.34em;
+                        text-transform:uppercase; color:#ffffff; padding-left:.34em; }
+
+  /* ---------- city letter pages ---------- */
+  .chrome .mark a { color:#101c30; text-decoration:none; }
+  .letter { padding:96px 140px 30px; text-align:center; background:#ffffff; }
+  .letter p { margin-top:30px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .letter p em { color:#7A5C00; font-weight:600; }
+  .letter .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; color:#7A5C00; }
+  .photoband { padding:56px 170px 10px; text-align:center; background:#ffffff; }
+  .photoband figure { border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                      box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fff; }
+  .photoband img { width:100%; display:block; }
+  .photoband figcaption { padding:20px 26px 24px; font-style:italic; font-size:25px; line-height:1.45; color:#000000; }
+  .photoband figcaption .cred { display:block; margin-top:8px; font-size:21px; color:#7A5C00; }
+  .table-list { padding:10px 190px 20px; text-align:center; background:#ffffff; }
+  .table-list p { margin-top:22px; font-size:35px; font-weight:600; line-height:1.55; color:#000000; }
+  .table-list p b { color:#7A5C00; font-weight:700; }
+  .recipe { margin:30px 120px 90px; border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+            box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fffdf6; padding:64px 80px 70px; }
+  .recipe .rname { text-align:center; font-family:'Cormorant',serif; font-weight:600; font-size:52px; color:#101c30; }
+  .recipe .rintro { text-align:center; margin-top:16px; font-style:italic; font-size:30px; line-height:1.5; color:#000000; }
+  .recipe h4 { margin-top:44px; font-family:'Marcellus',serif; font-size:25px; font-weight:700; letter-spacing:.42em;
+               text-transform:uppercase; color:#7A5C00; text-align:center; }
+  .recipe ul, .recipe ol { margin-top:24px; padding-left:34px; }
+  .recipe li { font-size:32px; font-weight:600; line-height:1.55; color:#000000; margin-top:10px; }
+  .recipe figure { margin-top:44px; border:5px solid #B8860B; }
+  .recipe figure img { width:100%; display:block; }
+  .recipe figure.dish { outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                        box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .recipe figcaption { padding:16px 22px 18px; font-style:italic; font-size:23px; color:#000000; text-align:center; }
+  .recipe figcaption .cred { display:block; margin-top:6px; font-size:20px; color:#7A5C00; }
+  .events { padding:6px 170px 30px; text-align:center; background:#ffffff; }
+  .events .ev { margin-top:44px; }
+  .events .ev .ename { font-family:'Cormorant',serif; font-weight:600; font-size:40px; color:#101c30; }
+  .events .ev p { margin-top:12px; font-size:33px; font-weight:600; line-height:1.55; color:#000000; }
+  .smallcaps-dark { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#101c30; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  .events .ev .elink { margin-top:18px; }
+  .backband { padding:70px 120px 90px; text-align:center; background:#ffffff; }
+</style>
+</head>
+<body>
+
+  <div class="chrome">
+    <div class="side">The Divine Table</div>
+    <div class="mark"><a href="index.html">CHRISTIANNA&nbsp;CASTA</a></div>
+    <div class="side right"><span class="brand">The Casta Effect</span></div>
+  </div>
+
+  <div class="goldline"></div>
+
+  <section class="feature">
+    <img src="assets/nyc-hero.jpg" alt="The Rockefeller Center Christmas tree lit above the plaza and its crowds">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="low">
+      <h3>New York City</h3>
+      <div class="sub">The city that serves Christmas to millions.</div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <section class="letter">
+    <div class="eyebrow">A Letter from New York City</div>
+    <p>New York is the city I named as the model, and her season is a procession of famous first nights. It opens on Thanksgiving morning, November 26, 2026, with the hundredth Macy's Parade stepping off at 8:30, one hundred balloons strong, marching down to Herald Square. And it turns ceremonial tonight's way every year on the night the tree is lit: this year, Wednesday, December 2, the Rockefeller Center tree, a seventy-six-foot Norway spruce carried in from West Edmeston, New York, dressed with more than fifty thousand lights under a Swarovski star, lit before the cameras and a watching country. She stands over the rink through the middle of January.</p>
+    <p>Next door, Radio City opens her doors for the Christmas Spectacular: the Rockettes in their perfect lines, the wooden soldiers, the living nativity, two hundred and thirty performances this season, the most since the show began in 1933. Down Fifth Avenue the windows are dressed like jewellery boxes. And out in Brooklyn, in Dyker Heights, there is no organiser and no schedule at all: neighbours light their own houses to the rooftops and give their street away to strangers as a gift. I know that street. It is the seven o'clock doorbell, at the scale of a whole neighbourhood.</p>
+    <p>New York's table is everybody's table. On Christmas Eve her Italian-American families keep La Vigilia, the Feast of the Seven Fishes, the Naples tradition carried across the ocean and set down in Brooklyn and the Bronx. The markets feed the crowds between the sights, chestnuts roasting, cups steaming, and at home the ham is glazed and the eggnog is cold. New York is service at city scale: a hug offered to millions at once. She is the standard I set for every other city in these letters, and she earns it every single year.</p>
+    <div class="heart-line">Nobody leaves my table hungry, and nobody leaves it unhugged.</div>
+  </section>
+
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/nyc-rockettes.jpg" alt="The Rockettes' kick line on the Radio City Music Hall stage during the Christmas Spectacular.">
+      <figcaption>The Rockettes' kick line on the Radio City Music Hall stage during the Christmas Spectacular.<span class="cred">Photo by Ralph and Jenny, CC BY 2.0, via Flickr</span></figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/nyc-dyker.jpg" alt="A Dyker Heights, Brooklyn home blazing with Christmas lights: the famous neighbour-lit streets, given away as a gift.">
+      <figcaption>A Dyker Heights, Brooklyn home blazing with Christmas lights: the famous neighbour-lit streets, given away as a gift.<span class="cred">Photo by Rachel L'Heureux, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">From the American Table</div>
+    <h2>On the Table</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/nyc-table.jpg" alt="New York's Christmas table: the roast turkey golden at the centre, mashed potatoes under their butter, a silver gravy boat, cranberry sauce, green beans, stuffing, and the pumpkin and pecan pies, on a tartan runner with gold candlesticks, the lit tree and the skyline in the windows behind.">
+      <figcaption>New York's Christmas table: the turkey golden at the centre, the mashed potatoes under their butter, the cranberry shining, and the pies waiting their turn. Everybody's table, and there is always room for one more.</figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="table-list">
+    <p><b>The Feast of the Seven Fishes.</b> La Vigilia, kept on Christmas Eve by New York's Italian-American families: a table of fish dishes, the Naples tradition carried across the ocean.</p>
+    <p><b>Eggnog and glazed ham.</b> the American home centrepiece of the day itself, carved and poured at a crowded table.</p>
+    <p><b>Roasted chestnuts and hot drinks.</b> from the stalls of the Bryant Park and Union Square markets, feeding the crowds between the sights.</p>
+    <p><b>Chelsea Market's food halls.</b> dozens of kitchens under one roof in the cold, from tacos to lobster.</p>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">The Recipe</div>
+    <h2>A Hug That Can Travel</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="recipe">
+    <div class="rname">Classic Eggnog, New York's Christmas Cup</div>
+    <p class="rintro">A hug in a cup, reserved for drinks: rich, cold, spiced with nutmeg, and made to be handed to whoever comes through the door. Make her in the morning, chill her all day, and she will be ready when the doorbell rings at seven.</p>
+    <figure class="dish">
+      <img src="assets/new-york-recipe.jpg" alt="Classic eggnog in a crystal punch bowl, with two cups dusted with nutmeg.">
+      <figcaption>Classic eggnog, rich and spiced and dusted with nutmeg: a hug in a cup, poured with love.</figcaption>
+    </figure>
+    <h4>What You Need</h4>
+    <ul>
+      <li>6 egg yolks</li>
+      <li>1/2 cup sugar</li>
+      <li>2 cups whole milk</li>
+      <li>1 cup heavy cream, plus a little more whipped, to float on top if you like</li>
+      <li>1 teaspoon vanilla</li>
+      <li>1/2 teaspoon freshly grated nutmeg, plus more for the cups</li>
+      <li>A pinch of salt</li>
+      <li>For the grown-ups' cups only: a splash of bourbon or dark rum, entirely optional</li>
+    </ul>
+    <h4>How She Is Made</h4>
+    <ol>
+      <li>Whisk the yolks and sugar together until pale and thick, the colour of ribbon.</li>
+      <li>Warm the milk in a saucepan until steaming, not boiling. Pour a ladle of it into the yolks, whisking, to bring them up gently; then pour the yolks into the pan.</li>
+      <li>Cook over low heat, stirring without stopping, until the custard lightly coats the back of the spoon, about 160°F. Do not let her boil.</li>
+      <li>Take her off the heat. Stir in the cream, vanilla, nutmeg and salt. Strain into a pitcher and chill at least four hours; overnight is better.</li>
+      <li>Serve very cold in small cups, with fresh nutmeg grated over the top and, in the grown-ups' cups, the optional splash. Raise her to whoever just knocked.</li>
+    </ol>
+    <figure>
+      <img src="assets/nyc-eggnog.jpg" alt="Eggnog, the American Christmas table's own drink, rich and spiced in the glass.">
+      <figcaption>Eggnog, the American Christmas table's own drink, rich and spiced in the glass.<span class="cred">Photo by Visitor7, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">Go and See Her</div>
+    <h2>The Season in New York</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="events">
+    <div class="ev">
+      <div class="ename">The Rockefeller Center Christmas Tree</div>
+      <p>The 2026 tree: a seventy-six-foot Norway spruce, more than fifty thousand lights, a Swarovski star. Lighting ceremony Wednesday, December 2, 2026, 7 to 10 p.m.; on view through mid-January 2027.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.rockefellercenter.com/christmas-tree/">Rockefeller Center, the Tree</a></div>
+    </div>
+    <div class="ev">
+      <div class="ename">The Christmas Spectacular, the Rockettes</div>
+      <p>Ninety minutes, no intermission, at Radio City Music Hall: the kick line, the wooden soldiers, the living nativity. November 4, 2026 to January 4, 2027.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.rockettes.com/christmas/calendar/">The Rockettes, the Calendar</a></div>
+    </div>
+    <div class="ev">
+      <div class="ename">Macy's Thanksgiving Day Parade, the 100th</div>
+      <p>Thursday, November 26, 2026, stepping off at 8:30 a.m. from West 77th Street and Central Park West, marching to Macy's Herald Square, with a record one hundred inflatable elements.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.macys.com/parade">Macy's, the Parade</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="backband">
+    <a class="smallcaps-dark" href="index.html">Return to the Christmas Table</a>
+  </div>
+
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <div class="goldline"></div>
+
+  <footer>
+    <div class="tag gold-text">A Hug in a Plate. Love, served daily.</div>
+    <div class="by">© 2026 Christianna Casta · The Casta Effect</div>
+    <div class="credits">Photographs shown under Creative Commons licenses, with gratitude to their photographers: Anthony Quintano · Ralph and Jenny · Rachel L'Heureux · Visitor7, via Wikimedia Commons and Flickr.</div>
+  </footer>
+
+</body>
+</html>

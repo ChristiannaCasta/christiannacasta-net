@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>Christianna Casta — Christmas in Five Cultures</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; font-weight:300 700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  /* v7 · TRUE FLAT COLORS: one flat metallic gold, no gradient text, no text shadows, no see-through */
+  /* v12 · TWO-GOLD LAW (her word, Dec 2, 2026): gold TEXT on light backgrounds is deep antique gold
+     #7A5C00 so it reads at phone size; gold ORNAMENT (frames, lines, rules, underlines) stays bright
+     metallic #B8860B; gold text over photographs is deepened one step to #A67C00. */
+  .gold-text { color:#7A5C00; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; }
+  .smallcaps-link { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#ffffff; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  /* ---------- quiet chrome ---------- */
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; height:1040px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(5,8,14,.42) 0%, rgba(5,8,14,0) 26%, rgba(5,8,14,0) 52%, rgba(5,8,14,.66) 100%); }
+  /* v13 · HERO FIX (her word, Dec 2, 2026, after viewing on her phone): the gold name rides
+     high above her hairline on ONE line at every width (tighter letterspacing + a vw cap so it
+     can never wrap on a phone), and the headline block begins just under her chin (top-anchored
+     at 51% of the hero, over her tartan and the table, clear of her face), its letters a
+     little smaller (96 -> 84). Nothing else changes. */
+  .hero .name { position:absolute; top:28px; left:0; right:0; text-align:center; white-space:nowrap;
+                font-family:'Cormorant',serif; font-size:min(70px, 8.4vw); font-weight:700; color:#A67C00; -webkit-text-stroke:.6px #A67C00; letter-spacing:.05em; padding-left:.05em; }
+  .hero .low { position:absolute; left:0; right:0; top:51%; text-align:center; padding:0 80px; }
+  .hero h1 { font-family:'Cormorant',serif; font-weight:500; font-size:84px; line-height:1.03; color:#ffffff; letter-spacing:.01em; }
+  /* v14 · THICKER HERO WORDS (her word, Dec 2, 2026, after viewing the fixed hero on her
+     phone): the italic subline and Read the Letters were too thin to read over the
+     photograph. Subline now stands at the heaviest Cormorant italic (700) and 39px;
+     Read the Letters at bold 700. Flat solid white, no shadows, no gradients; the
+     approved positions do not move. */
+  .hero .sub { margin-top:24px; font-style:italic; font-weight:700; font-size:39px; color:#ffffff; }
+  .hero .cta { margin-top:38px; }
+  .hero .cta .smallcaps-link { font-weight:700; }
+  /* ---------- tartan divider ---------- */
+  .tartan { height:20px;
+            background:
+              repeating-linear-gradient(0deg, transparent 0 24px, rgba(124,18,32,.55) 24px 31px, transparent 31px 56px),
+              repeating-linear-gradient(90deg, transparent 0 24px, rgba(10,22,48,.55) 24px 31px, rgba(212,175,55,.30) 44px 46px, transparent 46px 56px),
+              linear-gradient(#16301f,#16301f); }
+  /* ---------- intro ---------- */
+  .intro { padding:96px 140px 88px; text-align:center; background:#ffffff; }
+  .intro p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .intro p em { color:#7A5C00; font-weight:600; }
+  /* ---------- section heads ---------- */
+  .band-head { text-align:center; padding:88px 120px 48px; }
+  .band-head h2 { margin-top:18px; font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; }
+  .band-head .rule { width:88px; height:2px; margin:28px auto 0; background:#B8860B; }
+  /* ---------- cultures ---------- */
+  .cultures { display:flex; gap:10px; padding:6px 22px 110px; }
+  .ccard { position:relative; width:180px; height:460px; overflow:hidden; background:#111; flex:none; }
+  .ccard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ccard .diptych { display:flex; flex-direction:column; height:100%; }
+  .ccard .diptych img { height:50%; }
+  .ccard .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(4,6,10,.78) 100%); }
+  .ccard .cap { position:absolute; left:0; right:0; bottom:26px; text-align:center; }
+  .ccard .cap .city { font-family:'Cormorant',serif; font-weight:500; font-size:36px; color:#ffffff; line-height:1.1; }
+  .ccard .cap .ctry { margin-top:8px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.32em; text-transform:uppercase; color:#ffffff; }
+  /* ---------- immersive features ---------- */
+  .feature { position:relative; height:880px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.62) 100%); }
+  .feature .tabs { position:absolute; top:42px; left:0; right:0; text-align:center; }
+  .feature .tabs span { display:inline-block; margin:0 6px; padding:11px 24px; border:1px solid rgba(255,255,255,.55);
+                        font-family:'Marcellus',serif; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:#fff;
+                        background:rgba(8,10,16,.28); }
+  .feature .tabs span.on { background:rgba(184,134,11,.28); border-color:#B8860B; color:#ffffff; }
+  .feature .low { position:absolute; left:0; right:0; bottom:72px; text-align:center; padding:0 100px; }
+  .feature h3 { font-family:'Cormorant',serif; font-weight:500; font-size:82px; color:#ffffff; }
+  .feature .sub { margin-top:16px; font-style:italic; font-size:34px; color:#ffffff; }
+  .feature .cta { margin-top:32px; }
+  /* ---------- meaning (editorial writing band) ---------- */
+  .meaning { padding:130px 150px 124px; text-align:center; background:#ffffff; }
+  .meaning .kicker-script { font-family:'Italianno',cursive; font-size:86px; line-height:1.15; color:#7A5C00; }
+  .meaning p { margin-top:32px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .meaning p:first-of-type { margin-top:38px; }
+  .meaning .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; }
+  /* ---------- writing placeholders ---------- */
+  .placeholder { padding:84px 170px 80px; text-align:center; background:#ffffff;
+                 border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .placeholder .num { width:60px; height:60px; margin:0 auto; border:2px solid #B8860B; border-radius:50%;
+                      font-family:'Marcellus',serif; font-size:32px; line-height:58px; color:#7A5C00; text-align:center; }
+  .placeholder .ptitle { margin-top:30px; font-family:'Marcellus',serif; font-size:28px; font-weight:600; letter-spacing:.4em;
+                         text-transform:uppercase; color:#101c30; padding-left:.4em; }
+  .placeholder .pline { margin-top:20px; font-style:italic; font-size:35px; font-weight:500; color:#7A5C00; }
+  /* ---------- area 1 · a letter to my guests (her approved letter, placed Dec 2, 2026, word for word;
+       body set exactly as the intro writing: 36px, weight 600, line-height 1.55, flat black) ---------- */
+  .letter { padding:84px 150px 80px; text-align:center; background:#ffffff;
+            border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .letter p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .letter .sign { margin-top:44px; }
+  /* ---------- favorites ---------- */
+  .favs { display:flex; flex-wrap:wrap; gap:14px; padding:6px 22px 110px; }
+  .fcard { width:296px; flex:none; background:#fff; border:1px solid #e9e4d8; }
+  .fcard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .fcard .body { padding:24px 18px 28px; text-align:center; }
+  .fcard .pname { font-family:'Cormorant',serif; font-weight:600; font-size:29px; line-height:1.25; color:#16233c; min-height:63px; }
+  .fcard .price { margin-top:10px; font-family:'Cormorant',serif; font-weight:700; font-size:27px; color:#7A5C00; }
+  .fcard .store { margin-top:10px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.3em; text-transform:uppercase; color:#5a6472; }
+  .fcard .thanks { margin-top:14px; font-style:italic; font-size:25px; color:#7A5C00; }
+  .fcard .shop { margin-top:16px; }
+  .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
+                   text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
+  .ccard, .fcard { border:5px solid #B8860B;
+                   outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                   box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .fcard { position:relative; }
+  .ccard::after, .fcard::after { content:""; position:absolute; inset:0; pointer-events:none;
+                   box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  /* ---------- footer ---------- */
+  footer { background:#0b1220; text-align:center; padding:88px 120px 66px; }
+  footer .tag { font-style:italic; font-weight:500; font-size:51px; color:#B8860B; }
+  footer .by { margin-top:24px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.22em; color:#e8e4da; }
+  footer .credits { margin-top:40px; font-size:23px; line-height:1.6; color:#7e8798; font-style:italic; }
+  /* ---------- v9 · The Casta Effect brand marks (flat true gold, existing styles only) ---------- */
+  .chrome .side .brand { color:#7A5C00; }
+  .brandseal { display:flex; align-items:center; justify-content:center; gap:28px;
+               padding:24px 140px 48px; background:#ffffff; }
+  .brandseal .bs-rule { width:88px; height:2px; background:#B8860B; flex:none; }
+  .brandseal .bs-word { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em;
+                        text-transform:uppercase; color:#7A5C00; padding-left:.42em; white-space:nowrap; }
+  a.ccard { display:block; text-decoration:none; cursor:pointer; }
+  .feature .brandmark { position:absolute; top:16px; left:0; right:0; text-align:center; z-index:3;
+                        font-family:'Marcellus',serif; font-size:16px; letter-spacing:.34em;
+                        text-transform:uppercase; color:#ffffff; padding-left:.34em; }
+</style>
+</head>
+<body>
+
+  <!-- quiet chrome · v12: only the three names, nothing else -->
+  <div class="chrome">
+    <div class="side">The Divine Table</div>
+    <div class="mark">CHRISTIANNA&nbsp;CASTA</div>
+    <div class="side right"><span class="brand">The Casta Effect</span></div>
+  </div>
+
+  <div class="goldline"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="assets/hero-tartan.jpg" alt="Christianna Casta in tartan at her Christmas dining table">
+    <div class="shade"></div>
+    <div class="name gold-text">CHRISTIANNA CASTA</div>
+    <div class="low">
+      <h1>Christmas in Five Cultures</h1>
+      <div class="sub">I do not wait to feel love. I cook it, I set it, I serve it.</div>
+      <div class="cta"><a class="smallcaps-link" href="#cultures">Read the Letters</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <!-- intro -->
+  <section class="intro">
+    <div class="eyebrow">The Christmas Letters</div>
+    <p>Four cultures run in my blood, and a fifth adopted my heart. This Christmas I am
+       setting one long table through all of them, <em>Rio to Stockholm, Naples and Milan,
+       Madrid to New York</em>, and you are invited to every seat.</p>
+  </section>
+
+  <!-- BRAND SEAL · THE CASTA EFFECT -->
+  <div class="brandseal">
+    <span class="bs-rule"></span>
+    <span class="bs-word">The Casta Effect · Lifestyles</span>
+    <span class="bs-rule"></span>
+  </div>
+
+  <!-- AREA 1 · A LETTER TO MY GUESTS (her approved letter, placed Dec 2, 2026, word for word) -->
+  <section class="letter">
+    <div class="eyebrow">A Letter to My Guests</div>
+    <p>My dear guests,</p>
+    <p>Welcome to my table.</p>
+    <p>If you have found your way to this page, then in my heart you are already family I had not met yet. That is how my door has always worked. All my life I have cooked for ten when only three or four chairs were filled, because a table that is ready for more is a table that is ready for love. And so many evenings, just as I was about to serve, the doorbell would ring at seven o'clock, and someone who had only passed by to say hello would stay for dinner. They always stayed. There was always a plate.</p>
+    <p>I do not wait to feel love. I cook it, I set it, I serve it.</p>
+    <p>This Christmas I am setting one long table through the five cultures that made me and adopted me: Rio de Janeiro, Stockholm, Naples and Milan, Madrid, and New York. Four cultures run in my blood, and a fifth adopted my heart, and at my table they do not sit apart. They blend, the way the flavors blend in a kitchen where everything is made by hand and nothing is made in a hurry.</p>
+    <p>In these letters you will find how each city keeps Christmas, what stands on her table, and a recipe from each one, because a recipe is a hug that can travel anywhere. Take them into your own kitchen. Set your own long table. Leave one seat ready for whoever knocks at seven.</p>
+    <p>A candle, a flower, a folded napkin: that is a love letter in objects, and the details are where love lives. My love language is service, and love is shown by doing. So this page is my doing, for you.</p>
+    <p>There is always room for one more at my table. Tonight, that one more is you.</p>
+    <p>May no one ever leave your table hungry, for love or for food.</p>
+    <p class="sign">With all my heart,<br>Christianna Casta<br>The Casta Effect</p>
+  </section>
+
+  <!-- BAND 1 · THE CULTURES -->
+  <div class="band-head" id="cultures">
+    <div class="eyebrow">Five Cities · Five Tables</div>
+    <h2>The Cultures</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="cultures">
+    <a class="ccard" href="rio-de-janeiro.html">
+      <img src="assets/card-rio.jpg" alt="The floating Christmas tree on the Lagoa, Rio de Janeiro">
+      <div class="veil"></div>
+      <div class="cap"><div class="city">Rio de Janeiro</div><div class="ctry">Brazil</div></div></a>
+    <a class="ccard" href="stockholm.html">
+      <img src="assets/card-stockholm.jpg" alt="Stortorget Christmas market, Stockholm">
+      <div class="veil"></div>
+      <div class="cap"><div class="city">Stockholm</div><div class="ctry">Sweden</div></div></a>
+    <a class="ccard" href="naples-and-milan.html">
+      <div class="diptych">
+        <img src="assets/card-italy-top.jpg" alt="The Duomo tree at night, Milan">
+        <img src="assets/card-italy-bottom.jpg" alt="The tree in the Galleria Umberto, Naples">
+      </div>
+      <div class="veil"></div>
+      <div class="cap"><div class="city">Naples &amp; Milan</div><div class="ctry">Italy</div></div></a>
+    <a class="ccard" href="madrid.html">
+      <img src="assets/card-madrid.jpg" alt="Plaza Mayor at night during the Christmas market, Madrid">
+      <div class="veil"></div>
+      <div class="cap"><div class="city">Madrid</div><div class="ctry">Spain</div></div></a>
+    <a class="ccard" href="new-york-city.html">
+      <img src="assets/card-nyc.jpg" alt="The Rockefeller Center Christmas tree, New York City">
+      <div class="veil"></div>
+      <div class="cap"><div class="city">New York City</div><div class="ctry">United States</div></div></a>
+  </section>
+  <div class="goldline"></div>
+
+  <!-- PLACEHOLDER 2 · LETTERS FROM FIVE CULTURES -->
+  <section class="placeholder">
+    <div class="num">2</div>
+    <div class="ptitle">Letters from Five Cultures</div>
+    <div class="pline">Choose a city above, and her letter opens.</div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <!-- BAND 2 · SET THE TABLE -->
+  <section class="feature">
+    <img src="assets/set-the-table.jpg" alt="Christianna seated at a palace table with tartan cloth, gold candelabra and candlelight">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="tabs"><span class="on">The Table</span><span>The Food</span><span>The Cultures</span></div>
+    <div class="low">
+      <h3>Set the Table</h3>
+      <div class="sub">Tartan, candlelight, and a seat kept for whoever knocks on my door at seven.</div>
+      <div class="cta"><a class="smallcaps-link" href="#favorites">See the Table</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <!-- WRITING BAND · WHAT THE HOLIDAYS MEAN TO ME -->
+  <section class="meaning">
+    <div class="kicker-script">What the Holidays Mean to Me</div>
+    <p>Once, in a house where the candles were lit before the sun went down, there was a
+       woman who believed that love is something you can hold in your hands.</p>
+    <p>Every evening she cooked for a table of ten, though only three chairs were filled
+       at six o'clock. Her husband would smile and ask her why she made so much. And she
+       would only set one more plate, and say nothing, because she knew a secret he did
+       not. At seven o'clock, when the food was ready and the house smelled of heaven,
+       the doorbell would ring. Someone had just passed by to say hello. And they always,
+       always stayed for dinner.</p>
+    <p>That woman is me. And that is what Christmas means to me: a door that is always
+       open, and a heart that is always ready to receive another knock. For Christmas,
+       to me, is not one night in December. Christmas is every evening. Every night that
+       I cook dinner, it is Christmas in my house, because my truest gift is not one I
+       receive. It is the gift of my friends knowing that my door stands open for them,
+       that the smell of my cooking travels out into the street as an invitation, and
+       that I am happy, truly happy, to receive them whenever they wish to come and
+       dine with me.</p>
+    <div class="heart-line gold-text">I do not wait to feel love. I cook it, I set it, I serve it.</div>
+    <p>A candle, a flower, a folded napkin: that is a love letter written in objects.</p>
+    <p>So here is my wish for you, wherever this letter finds you. May someone set a plate
+       for you before you knock. May there always be room for one more. May no one ever
+       leave your table hungry, for love or for food.</p>
+  </section>
+
+  <div class="goldline"></div>
+
+  <!-- BAND 3 · DECK THE TREE -->
+  <section class="feature">
+    <img src="assets/rio-tree.jpg" alt="Christianna in an emerald gown on the Ritz Paris staircase beside the monumental Christmas tree">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="low">
+      <h3>Deck the Tree</h3>
+      <div class="sub">In Rio, the tree floats on the water and the whole city gathers on the shore.</div>
+      <div class="cta"><a class="smallcaps-link" href="#cultures">See the Trees</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <!-- AREA 3 · AT SEVEN O'CLOCK, THE DOORBELL RINGS (her approved story, placed Dec 2, 2026, word for word) -->
+  <section class="letter">
+    <div class="eyebrow">At Seven O'Clock, the Doorbell Rings</div>
+    <p>At seven o'clock, the doorbell rings.</p>
+    <p>It has been ringing at seven o'clock all my life, in every house I have ever made a home, and I have never once been surprised by it. I cooked for it. My husband would look at my stove, covered from end to end, and ask me why I made dinner for ten when we were three or four at the table. But he asked it smiling, because he knew me. He was a wonderful husband, and he loved this in me. He knew that nothing on earth made me happier than a full table, and so the extra pots were never a mystery to him. They were simply what my happiness looked like, cooking.</p>
+    <p>It brings the ones who say they were only passing by. It brings the friend who knocks with a smile and the words "I just came to say hello," as if hello were a small thing, as if a person drives across a city at dinnertime for a word. I always knew better. They did not come for a word. They came for the smell that meets them at the door, for a chair that is pulled out before they ask, for a plate that appears in front of them as if it had been waiting all evening with their name on it. Because it had.</p>
+    <p>So many of them were divorced, or far from their families, or alone in a way that does not show in daylight. They had somewhere to go back to when the evening ended. What they did not have was a home to come to. A house is walls and a roof and a key that turns. A home is a table where somebody is glad you knocked on their door. They came to mine because at my table nobody is a guest for long. At my table, you belong by the second serving.</p>
+    <p>I think of my house on those evenings as a safe harbor. Out there in the night there are ships that have lost their way a little, people carrying weather nobody sees, and a harbor does not ask a ship where she has been or why she is out so late. A harbor only opens, and lights the way in, and holds her steady until the morning. That is what my table was for them. A lit window. A warm kitchen. A place to rest from the sea.</p>
+    <p>And they always stayed. That is how I know it was never a casual hello. It was never a question, not for them and not for me, whether they would stay. The coats came off, the chairs filled, the candles burned lower, and the conversation went the way it only goes among people who feel safe. They stayed because dinner at my house was never only dinner. It was the feeling of being expected. It was home, served warm.</p>
+    <p>I have come to believe this is the real recipe I have been cooking all these years. The food matters, of course it matters, every detail of it, because the details are where love lives. But what I was truly making, night after night, pot after pot, was a place where a person who had only a house to go to could sit down inside a home for a while, at the Divine Table at Casa Christianna.</p>
+    <p>So cook for ten, even when you are three. Set the extra plate. Leave the light on over the stove, the way a harbor leaves her light on over the water. And when the doorbell rings at seven o'clock, smile, because somebody out there is on their way to you, hoping you made too much.</p>
+    <p>You did. You always did. That is the whole secret.</p>
+    <p>And that, I have learned, is what makes a table divine. It is not the gold, and it is not the candles, and it is not the beautiful plates, lovely as they are. A divine table is a table that is always expecting someone to arrive, and stands ready, at any hour, to feed them food and love. That is the table I have been setting all my life, in every house, in every city, for every ship that came in out of the night.</p>
+    <p>That is The Divine Table.</p>
+  </section>
+
+  <!-- AREA 4 · NOTES FROM MY TABLE (her approved writing, placed Dec 2, 2026, word for word) -->
+  <section class="letter">
+    <div class="eyebrow">Notes From My Table</div>
+    <p>I have always been an observer of people.</p>
+    <p>Never a watcher from a distance, and never one to pry with questions into what is not mine to ask. I have only ever wished to know the people I love in the deepest way a person can be known, and life taught me early that we reveal ourselves without a single question, if someone is willing to truly pay attention. I have always honored boundaries. But observation was forever permitted to me, and through it I learned the private geography of those I love: what delights them, what they reach for, what they quietly refuse.</p>
+    <p>Perfect moments are scarce in a life. There are too many variables, too many moving pieces, too much weather in a single day. An hour in which everything is right, everything good, everything precisely as it should be, such an hour is rare enough to be remembered for years.</p>
+    <p>And yet I have learned that a perfect moment can be made. It can be cooked.</p>
+    <p>Consider what happens when years of loving attention are gathered into a single plate. You know how this person takes their eggs. You know whether the steak must arrive blushing or browned through. You know the sauce, the measure of salt, the whisper of garlic, the mayonnaise or the ketchup they will reach for before the plate has settled. When such a plate, made for one person and no other, is set down before them, something quietly sacred occurs. In the middle of a hurried world, on a hurried planet, they become entirely present. Nothing is erased, but for one held breath, everything is forgiven. They look upon a plate that could belong to no one else alive, and they understand, without a word being spoken, that they are known.</p>
+    <p>Then the fork rises. In the instant that first mouthful arrives, the world stops turning. The senses open all at once, and memory opens with them, for flavor is the oldest road home: one taste can carry a person back to the hour when everything they ever wished for rested in a single bite. Perhaps life truly is that simple, and it is we who complicate her.</p>
+    <p>This is the work of my table. The plate I set before a guest, before a beloved, is my way of returning them to themselves: to who they are, to what they love, to every sense they were given, to the gift of coming home.</p>
+    <p>If I have a philosophy, it is written here. If a dish makes you happy, eat more of it. If a drink delights you, pour it again. Do the things that make you happy more often, and as fully as you can, for as long as you can. I speak of nothing that wounds the body or the life. I speak of innocent pleasures, the small ceremonies of beauty that sweeten an ordinary day: aesthetics, happiness, an unguarded smile.</p>
+    <p>One of mine is mashed potatoes. I have them every other day when I can, without apology, because joy can genuinely be that uncomplicated. It can reside in two spoonfuls. It can steady an entire day; it can carry an entire week upon its shoulders. And when the taste arrives and the sigh escapes you, and you murmur, oh my God, this is delicious, this is exactly what I needed, then believe yourself. It is exactly what you needed. Period. After that, there is only one instruction left: do more of it.</p>
+    <p>So sit with me a while, here at my table, and consider this. Find the few things in your own life that answer to it: the foods, the drinks, the fragrances, the places, the words you love to hear and the pleasures you love to repeat. Write them down. Place them on your calendar. We entrust nothing else to chance; our labor is scheduled, our obligations are scheduled, our very lives run by appointment. Do not abandon the things you love most to luck. Make time for them, deliberately, gladly, the way one keeps a promise to someone cherished.</p>
+    <p>For at the close of a long day, a long week, a long year, all those sighs and all those smiles and all those hugs upon a plate do not vanish. They accumulate. They truly accumulate.</p>
+    <p>They become a beautiful life. And a divine table, in your own home.</p>
+  </section>
+
+  <!-- BAND 4 · HER FAVORITES, WITH THANKS -->
+  <div class="band-head" id="favorites">
+    <div class="eyebrow">The Pieces I Love</div>
+    <h2>Her Favorites, With Thanks</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="favs">
+    <div class="fcard">
+      <img src="assets/fav-ws-charger.jpg" alt="Williams Sonoma Red Tartan charger plate with gold rim">
+      <div class="body">
+        <div class="pname">Red Tartan Chargers</div>
+        <div class="store">Williams Sonoma</div>
+        <div class="price">$59.95 each</div>
+        <div class="thanks">With thanks to @williamssonoma</div>
+        <div class="shop"><a href="https://www.williams-sonoma.com/products/tartan-red-charger/?sku=12792602">Shop the Piece</a></div>
+      </div>
+    </div>
+    <div class="fcard">
+      <img src="assets/fav-ws-dinnerware.jpg" alt="Williams Sonoma Red Tartan dinnerware plates on marble">
+      <div class="body">
+        <div class="pname">Red Tartan 16-Piece Dinnerware Set</div>
+        <div class="store">Williams Sonoma</div>
+        <div class="price">$359.50</div>
+        <div class="thanks">With thanks to @williamssonoma</div>
+        <div class="shop"><a href="https://www.williams-sonoma.com/products/tartan-red-16pc-dinnerware-set/">Shop the Piece</a></div>
+      </div>
+    </div>
+    <div class="fcard">
+      <img src="assets/fav-ws-tablecloth.jpg" alt="Williams Sonoma Classic Tartan Plaid tablecloth on a set Christmas table">
+      <div class="body">
+        <div class="pname">Classic Tartan Plaid Tablecloth</div>
+        <div class="store">Williams Sonoma</div>
+        <div class="price">$149.95–$189.95</div>
+        <div class="thanks">With thanks to @williamssonoma</div>
+        <div class="shop"><a href="https://www.williams-sonoma.com/products/red-tartan-plaid-linen-tablecloth/">Shop the Piece</a></div>
+      </div>
+    </div>
+    <div class="fcard">
+      <img src="assets/fav-rl-ornaments.jpg" alt="Ralph Lauren Home Penthouse silver-tone ornaments with their gift box">
+      <div class="body">
+        <div class="pname">Penthouse Silver-Tone Ornaments, Set of Three</div>
+        <div class="store">Ralph Lauren Home</div>
+        <div class="price">$250.00</div>
+        <div class="thanks">With thanks to @ralphlaurenhome</div>
+        <div class="shop"><a href="https://www.mrporter.com/en-us/mens/product/ralph-lauren-home/lifestyle/home-accessories/penthouse-silver-tone-ornaments/46376663163184543">Shop the Piece</a></div>
+      </div>
+    </div>
+    <div class="fcard">
+      <img src="assets/fav-fg-tree.jpg" alt="Frontgate Classic Fraser Fir pre-lit Christmas tree in a paneled room">
+      <div class="body">
+        <div class="pname">Classic Fraser Fir Slim Profile Quick-Light Tree, 15 ft</div>
+        <div class="store">Frontgate</div>
+        <div class="price">$3,709.30</div>
+        <div class="thanks">With thanks to @frontgate</div>
+        <div class="shop"><a href="https://www.frontgate.com/classic-fraser-fir-slim-profile-quick-light-tree/1648912">Shop the Piece</a></div>
+      </div>
+    </div>
+    <div class="fcard">
+      <img src="assets/fav-fg-ornaments.jpg" alt="Frontgate All That Glimmers gold and white glass ornaments">
+      <div class="body">
+        <div class="pname">All That Glimmers Ornament Collection, 54 Pieces</div>
+        <div class="store">Frontgate</div>
+        <div class="price">$499</div>
+        <div class="thanks">With thanks to @frontgate</div>
+        <div class="shop"><a href="https://www.grandinroad.com/all-that-glimmers-ornament-collection/holiday-decor/ornaments/1743760">Shop the Piece</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <div class="goldline"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="tag gold-text">A Hug in a Plate. Love, served daily.</div>
+    <div class="by">© 2026 Christianna Casta · The Casta Effect</div>
+    <div class="credits">Photographs shown under Creative Commons licenses, with gratitude to their photographers:
+      Halley Pacheco de Oliveira · Michael Caven · Goldmund100 · IlSistemone · Ludovic Delot · Anthony Quintano ·
+      pietro scerrato · Andrea · Jorge Lascar · Maurizio Moro5153, via Wikimedia Commons and Flickr.
+      Featured pieces are linked to their houses, with thanks.</div>
+  </footer>
+
+</body>
+</html>

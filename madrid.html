@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>Madrid — A Christmas Letter · Christianna Casta</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  /* v7 · TRUE FLAT COLORS: one flat metallic gold, no gradient text, no text shadows, no see-through */
+  /* v12 · TWO-GOLD LAW (her word, Dec 2, 2026): gold TEXT on light backgrounds is deep antique gold
+     #7A5C00 so it reads at phone size; gold ORNAMENT (frames, lines, rules, underlines) stays bright
+     metallic #B8860B; gold text over photographs is deepened one step to #A67C00. */
+  .gold-text { color:#7A5C00; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; }
+  .smallcaps-link { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#ffffff; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  /* ---------- quiet chrome ---------- */
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; height:1040px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(5,8,14,.42) 0%, rgba(5,8,14,0) 26%, rgba(5,8,14,0) 52%, rgba(5,8,14,.66) 100%); }
+  .hero .name { position:absolute; top:64px; left:0; right:0; text-align:center; white-space:nowrap;
+                font-family:'Cormorant',serif; font-size:70px; font-weight:700; color:#A67C00; -webkit-text-stroke:.6px #A67C00; letter-spacing:.14em; padding-left:.14em; }
+  .hero .low { position:absolute; left:0; right:0; bottom:80px; text-align:center; padding:0 80px; }
+  .hero h1 { font-family:'Cormorant',serif; font-weight:500; font-size:96px; line-height:1.03; color:#ffffff; letter-spacing:.01em; }
+  .hero .sub { margin-top:24px; font-style:italic; font-size:35px; color:#ffffff; }
+  .hero .cta { margin-top:38px; }
+  /* ---------- tartan divider ---------- */
+  .tartan { height:20px;
+            background:
+              repeating-linear-gradient(0deg, transparent 0 24px, rgba(124,18,32,.55) 24px 31px, transparent 31px 56px),
+              repeating-linear-gradient(90deg, transparent 0 24px, rgba(10,22,48,.55) 24px 31px, rgba(212,175,55,.30) 44px 46px, transparent 46px 56px),
+              linear-gradient(#16301f,#16301f); }
+  /* ---------- intro ---------- */
+  .intro { padding:96px 140px 88px; text-align:center; background:#ffffff; }
+  .intro p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .intro p em { color:#7A5C00; font-weight:600; }
+  /* ---------- section heads ---------- */
+  .band-head { text-align:center; padding:88px 120px 48px; }
+  .band-head h2 { margin-top:18px; font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; }
+  .band-head .rule { width:88px; height:2px; margin:28px auto 0; background:#B8860B; }
+  /* ---------- cultures ---------- */
+  .cultures { display:flex; gap:10px; padding:6px 22px 110px; }
+  .ccard { position:relative; width:180px; height:460px; overflow:hidden; background:#111; flex:none; }
+  .ccard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ccard .diptych { display:flex; flex-direction:column; height:100%; }
+  .ccard .diptych img { height:50%; }
+  .ccard .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(4,6,10,.78) 100%); }
+  .ccard .cap { position:absolute; left:0; right:0; bottom:26px; text-align:center; }
+  .ccard .cap .city { font-family:'Cormorant',serif; font-weight:500; font-size:36px; color:#ffffff; line-height:1.1; }
+  .ccard .cap .ctry { margin-top:8px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.32em; text-transform:uppercase; color:#ffffff; }
+  /* ---------- immersive features ---------- */
+  .feature { position:relative; height:880px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.62) 100%); }
+  .feature .tabs { position:absolute; top:42px; left:0; right:0; text-align:center; }
+  .feature .tabs span { display:inline-block; margin:0 6px; padding:11px 24px; border:1px solid rgba(255,255,255,.55);
+                        font-family:'Marcellus',serif; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:#fff;
+                        background:rgba(8,10,16,.28); }
+  .feature .tabs span.on { background:rgba(184,134,11,.28); border-color:#B8860B; color:#ffffff; }
+  .feature .low { position:absolute; left:0; right:0; bottom:72px; text-align:center; padding:0 100px; }
+  .feature h3 { font-family:'Cormorant',serif; font-weight:500; font-size:82px; color:#ffffff; }
+  .feature .sub { margin-top:16px; font-style:italic; font-size:34px; color:#ffffff; }
+  .feature .cta { margin-top:32px; }
+  /* ---------- meaning (editorial writing band) ---------- */
+  .meaning { padding:130px 150px 124px; text-align:center; background:#ffffff; }
+  .meaning .kicker-script { font-family:'Italianno',cursive; font-size:86px; line-height:1.15; color:#7A5C00; }
+  .meaning p { margin-top:32px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .meaning p:first-of-type { margin-top:38px; }
+  .meaning .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; }
+  /* ---------- writing placeholders ---------- */
+  .placeholder { padding:84px 170px 80px; text-align:center; background:#ffffff;
+                 border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .placeholder .num { width:60px; height:60px; margin:0 auto; border:2px solid #B8860B; border-radius:50%;
+                      font-family:'Marcellus',serif; font-size:32px; line-height:58px; color:#7A5C00; text-align:center; }
+  .placeholder .ptitle { margin-top:30px; font-family:'Marcellus',serif; font-size:28px; font-weight:600; letter-spacing:.4em;
+                         text-transform:uppercase; color:#101c30; padding-left:.4em; }
+  .placeholder .pline { margin-top:20px; font-style:italic; font-size:35px; font-weight:500; color:#7A5C00; }
+  /* ---------- favorites ---------- */
+  .favs { display:flex; flex-wrap:wrap; gap:14px; padding:6px 22px 110px; }
+  .fcard { width:296px; flex:none; background:#fff; border:1px solid #e9e4d8; }
+  .fcard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .fcard .body { padding:24px 18px 28px; text-align:center; }
+  .fcard .pname { font-family:'Cormorant',serif; font-weight:600; font-size:29px; line-height:1.25; color:#16233c; min-height:63px; }
+  .fcard .price { margin-top:10px; font-family:'Cormorant',serif; font-weight:700; font-size:27px; color:#7A5C00; }
+  .fcard .store { margin-top:10px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.3em; text-transform:uppercase; color:#5a6472; }
+  .fcard .thanks { margin-top:14px; font-style:italic; font-size:25px; color:#7A5C00; }
+  .fcard .shop { margin-top:16px; }
+  .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
+                   text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
+  .ccard, .fcard { border:5px solid #B8860B;
+                   outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                   box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .fcard { position:relative; }
+  .ccard::after, .fcard::after { content:""; position:absolute; inset:0; pointer-events:none;
+                   box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  /* ---------- footer ---------- */
+  footer { background:#0b1220; text-align:center; padding:88px 120px 66px; }
+  footer .tag { font-style:italic; font-weight:500; font-size:51px; color:#B8860B; }
+  footer .by { margin-top:24px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.22em; color:#e8e4da; }
+  footer .credits { margin-top:40px; font-size:23px; line-height:1.6; color:#7e8798; font-style:italic; }
+  /* ---------- v9 · The Casta Effect brand marks (flat true gold, existing styles only) ---------- */
+  .chrome .side .brand { color:#7A5C00; }
+  .brandseal { display:flex; align-items:center; justify-content:center; gap:28px;
+               padding:24px 140px 48px; background:#ffffff; }
+  .brandseal .bs-rule { width:88px; height:2px; background:#B8860B; flex:none; }
+  .brandseal .bs-word { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em;
+                        text-transform:uppercase; color:#7A5C00; padding-left:.42em; white-space:nowrap; }
+  a.ccard { display:block; text-decoration:none; cursor:pointer; }
+  .feature .brandmark { position:absolute; top:16px; left:0; right:0; text-align:center; z-index:3;
+                        font-family:'Marcellus',serif; font-size:16px; letter-spacing:.34em;
+                        text-transform:uppercase; color:#ffffff; padding-left:.34em; }
+
+  /* ---------- city letter pages ---------- */
+  .chrome .mark a { color:#101c30; text-decoration:none; }
+  .letter { padding:96px 140px 30px; text-align:center; background:#ffffff; }
+  .letter p { margin-top:30px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .letter p em { color:#7A5C00; font-weight:600; }
+  .letter .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; color:#7A5C00; }
+  .photoband { padding:56px 170px 10px; text-align:center; background:#ffffff; }
+  .photoband figure { border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                      box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fff; }
+  .photoband img { width:100%; display:block; }
+  .photoband figcaption { padding:20px 26px 24px; font-style:italic; font-size:25px; line-height:1.45; color:#000000; }
+  .photoband figcaption .cred { display:block; margin-top:8px; font-size:21px; color:#7A5C00; }
+  .table-list { padding:10px 190px 20px; text-align:center; background:#ffffff; }
+  .table-list p { margin-top:22px; font-size:35px; font-weight:600; line-height:1.55; color:#000000; }
+  .table-list p b { color:#7A5C00; font-weight:700; }
+  .recipe { margin:30px 120px 90px; border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+            box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fffdf6; padding:64px 80px 70px; }
+  .recipe .rname { text-align:center; font-family:'Cormorant',serif; font-weight:600; font-size:52px; color:#101c30; }
+  .recipe .rintro { text-align:center; margin-top:16px; font-style:italic; font-size:30px; line-height:1.5; color:#000000; }
+  .recipe h4 { margin-top:44px; font-family:'Marcellus',serif; font-size:25px; font-weight:700; letter-spacing:.42em;
+               text-transform:uppercase; color:#7A5C00; text-align:center; }
+  .recipe ul, .recipe ol { margin-top:24px; padding-left:34px; }
+  .recipe li { font-size:32px; font-weight:600; line-height:1.55; color:#000000; margin-top:10px; }
+  .recipe figure { margin-top:44px; border:5px solid #B8860B; }
+  .recipe figure img { width:100%; display:block; }
+  .recipe figure.dish { outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                        box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .recipe figcaption { padding:16px 22px 18px; font-style:italic; font-size:23px; color:#000000; text-align:center; }
+  .recipe figcaption .cred { display:block; margin-top:6px; font-size:20px; color:#7A5C00; }
+  .events { padding:6px 170px 30px; text-align:center; background:#ffffff; }
+  .events .ev { margin-top:44px; }
+  .events .ev .ename { font-family:'Cormorant',serif; font-weight:600; font-size:40px; color:#101c30; }
+  .events .ev p { margin-top:12px; font-size:33px; font-weight:600; line-height:1.55; color:#000000; }
+  .smallcaps-dark { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#101c30; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  .events .ev .elink { margin-top:18px; }
+  .backband { padding:70px 120px 90px; text-align:center; background:#ffffff; }
+</style>
+</head>
+<body>
+
+  <div class="chrome">
+    <div class="side">The Divine Table</div>
+    <div class="mark"><a href="index.html">CHRISTIANNA&nbsp;CASTA</a></div>
+    <div class="side right"><span class="brand">The Casta Effect</span></div>
+  </div>
+
+  <div class="goldline"></div>
+
+  <section class="feature">
+    <img src="assets/madrid-hero.jpg" alt="Plaza Mayor at night during the Christmas market, the great square glowing with stalls and crowds">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="low">
+      <h3>Madrid</h3>
+      <div class="sub">Sobremesa under the lights of Madrid.</div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <section class="letter">
+    <div class="eyebrow">A Letter from Madrid</div>
+    <p>Madrid switches her Christmas on like a theatre curtain. On November 21, 2026, in the Plaza de Cibeles, with five hundred drones in the sky, fireworks, and live music, <em>more than fourteen million lights</em> came on across two hundred and fifty places in all twenty-one districts, and they burn every evening until January 6. The Palacio de Cibeles stands floodlit over it all like a palace in a story, and under the lights the Plaza Mayor fills with the red stalls of her Christmas market, the oldest in the city, where Madrid has bought her belén figures, her moss and her cork, for a hundred years.</p>
+    <p>But here is what I love most about my Spanish blood's capital: after all that light, the city sits down, and does not get up. The Nochebuena table is long, the roast lamb or the suckling pig is carved, the turrón passes from hand to hand, and then comes the sobremesa, the hours of talk after the meal when nobody clears a plate and nobody checks a clock. The lights are the city's. The staying is the family's. Madrid understands that a table is not finished when the food is; she is finished when the last story is told.</p>
+    <p>And she closes her season the way she opened it, in the street: on January 5 the Cabalgata de Reyes fills the Castellana with floats and music and candy thrown to the children, and that night the Three Kings leave presents by their shoes. On January 6 the roscón comes to the table, the ring cake crowned with candied fruit, with a surprise hidden inside for whoever finds it. Spain's Christmas is the longest I know, and she is in no hurry at all.</p>
+    <div class="heart-line">There is always room for one more at my table.</div>
+  </section>
+
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/madrid-cibeles.jpg" alt="The Palacio de Cibeles floodlit at night in December, its towers and clock lit white with blue Christmas garlands along the cornices.">
+      <figcaption>The Palacio de Cibeles floodlit at night in December, its towers and clock lit white with blue Christmas garlands along the cornices.<span class="cred">Photo by Javier Perez Montes, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/madrid-reyes.jpg" alt="The Three Kings in Madrid, who close the Spanish Christmas on January 5 and 6.">
+      <figcaption>The Three Kings in Madrid, who close the Spanish Christmas on January 5 and 6.<span class="cred">Photo by Diario de Madrid, CC BY 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/madrid-turron.jpg" alt="Turrón at Casa Mira, Madrid's historic turrón house: the almond nougat that stands on every Spanish Christmas table.">
+      <figcaption>Turrón at Casa Mira, Madrid's historic turrón house: the almond nougat that stands on every Spanish Christmas table.<span class="cred">Photo by Tamorlan, CC BY 3.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">From the Spanish Table</div>
+    <h2>On the Table</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/madrid-table.jpg" alt="Madrid's Nochebuena table by candlelight: roast lamb on a silver tray, a whole sea bream with lemon, slabs of turrón, polvorones dusted with sugar, marzipan figures, a bowl of grapes and a bottle of cava.">
+      <figcaption>The Nochebuena table, set the way a table should be set: the lamb at the center, the sea bream beside her, turrón and polvorones waiting, the grapes counted out, and the cava poured for a sobremesa that never hurries.</figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="table-list">
+    <p><b>Turrón.</b> the almond nougat, hard from Alicante and soft from Jijona, on every table from December.</p>
+    <p><b>Polvorones and mantecados.</b> crumbly almond shortbreads that fall apart at the first bite, dusted with sugar.</p>
+    <p><b>Mazapán.</b> Toledo marzipan, shaped and glazed, the sweet of the season's saints and kings.</p>
+    <p><b>Cordero or lechón.</b> roast lamb or suckling pig, the Castilian centrepiece of the Nochebuena dinner.</p>
+    <p><b>Roscón de Reyes.</b> the ring-shaped Kings' cake crowned with candied fruit, shared on January 6 with a surprise hidden inside.</p>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">The Recipe</div>
+    <h2>A Hug That Can Travel</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="recipe">
+    <div class="rname">Roscón de Reyes, the Kings' Ring Cake</div>
+    <p class="rintro">Madrid eats him on January 6, the morning of the Kings: a golden ring of orange-blossom dough, crowned with candied fruit like jewels, and hiding two secrets inside, a little king and a dry bean. Whoever finds the king wears the crown. Whoever finds the bean pays for next year's roscón.</p>
+    <figure class="dish">
+      <img src="assets/madrid-recipe.jpg" alt="A roscón de reyes crowned with candied fruit, a little gold paper crown resting beside her.">
+      <figcaption>Roscón de Reyes, the kings' own ring, crowned with candied fruit and hiding a surprise inside.</figcaption>
+    </figure>
+    <h4>What You Need</h4>
+    <ul>
+      <li>4 cups all-purpose flour</li>
+      <li>1/2 cup warm milk, and 2 1/4 teaspoons active dry yeast (one packet)</li>
+      <li>1/2 cup sugar, and 1/2 teaspoon salt</li>
+      <li>2 eggs plus 1 yolk, at room temperature</li>
+      <li>1/4 cup soft butter</li>
+      <li>The zest of 1 orange and 1 lemon</li>
+      <li>1 tablespoon orange blossom water, the roscón's perfume</li>
+      <li>Candied fruit and sliced almonds, to crown her</li>
+      <li>One tiny oven-safe king figurine and one dry bean, wrapped in foil, to hide</li>
+    </ul>
+    <h4>How She Is Made</h4>
+    <ol>
+      <li>Wake the yeast in the warm milk for ten minutes, until she foams. Mix in a cup of the flour, cover, and let this sponge rise thirty minutes.</li>
+      <li>Add the rest of the flour, the sugar, salt, eggs, yolk, butter, zests and orange blossom water. Knead until the dough is smooth, soft and shining, about ten minutes. Cover and let her rise until doubled, one to two hours.</li>
+      <li>Shape the dough into a fat ring on a lined baking sheet, wide in the middle like a crown. Push the wrapped king and the bean up into the dough from underneath, in secret places.</li>
+      <li>Let the ring rise again, forty-five minutes. Brush with beaten egg, crown her with the candied fruit and almonds, and a little sugar moistened with a few drops of water scattered over the top.</li>
+      <li>Bake at 350°F (175°C) for about twenty-five minutes, until deep golden. Cool, slice, and let the table argue happily about who is king.</li>
+    </ol>
+    <figure>
+      <img src="assets/madrid-roscon.jpg" alt="A roscón de Reyes crowned with candied fruit, the ring cake shared on January 6 with a surprise hidden inside.">
+      <figcaption>A roscón de Reyes crowned with candied fruit, the ring cake shared on January 6 with a surprise hidden inside.<span class="cred">Photo by Juan Emilio Prades Bel, CC BY 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">Go and See Her</div>
+    <h2>The Season in Madrid</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="events">
+    <div class="ev">
+      <div class="ename">The Plaza Mayor Christmas Market</div>
+      <p>One hundred and four stalls of belén figures, decorations and joke gifts in the great square, organised by the market's own association. November 26 to December 31, 2026; free entry.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor">esMadrid, the Market</a></div>
+    </div>
+    <div class="ev">
+      <div class="ename">The Three Kings Parade</div>
+      <p>The Cabalgata de Reyes closes the season on January 5, 2027, from 6 p.m., along the Castellana to Cibeles: floats, music, and candy thrown to the children.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor">esMadrid, the Season</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="backband">
+    <a class="smallcaps-dark" href="index.html">Return to the Christmas Table</a>
+  </div>
+
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <div class="goldline"></div>
+
+  <footer>
+    <div class="tag gold-text">A Hug in a Plate. Love, served daily.</div>
+    <div class="by">© 2026 Christianna Casta · The Casta Effect</div>
+    <div class="credits">Photographs shown under Creative Commons licenses, with gratitude to their photographers: Ludovic Delot · Javier Perez Montes · Diario de Madrid · Tamorlan · Juan Emilio Prades Bel, via Wikimedia Commons.</div>
+  </footer>
+
+</body>
+</html>

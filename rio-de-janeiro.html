@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>Rio de Janeiro — A Christmas Letter · Christianna Casta</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  /* v7 · TRUE FLAT COLORS: one flat metallic gold, no gradient text, no text shadows, no see-through */
+  /* v12 · TWO-GOLD LAW (her word, Dec 2, 2026): gold TEXT on light backgrounds is deep antique gold
+     #7A5C00 so it reads at phone size; gold ORNAMENT (frames, lines, rules, underlines) stays bright
+     metallic #B8860B; gold text over photographs is deepened one step to #A67C00. */
+  .gold-text { color:#7A5C00; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; }
+  .smallcaps-link { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#ffffff; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  /* ---------- quiet chrome ---------- */
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; height:1040px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(5,8,14,.42) 0%, rgba(5,8,14,0) 26%, rgba(5,8,14,0) 52%, rgba(5,8,14,.66) 100%); }
+  .hero .name { position:absolute; top:64px; left:0; right:0; text-align:center; white-space:nowrap;
+                font-family:'Cormorant',serif; font-size:70px; font-weight:700; color:#A67C00; -webkit-text-stroke:.6px #A67C00; letter-spacing:.14em; padding-left:.14em; }
+  .hero .low { position:absolute; left:0; right:0; bottom:80px; text-align:center; padding:0 80px; }
+  .hero h1 { font-family:'Cormorant',serif; font-weight:500; font-size:96px; line-height:1.03; color:#ffffff; letter-spacing:.01em; }
+  .hero .sub { margin-top:24px; font-style:italic; font-size:35px; color:#ffffff; }
+  .hero .cta { margin-top:38px; }
+  /* ---------- tartan divider ---------- */
+  .tartan { height:20px;
+            background:
+              repeating-linear-gradient(0deg, transparent 0 24px, rgba(124,18,32,.55) 24px 31px, transparent 31px 56px),
+              repeating-linear-gradient(90deg, transparent 0 24px, rgba(10,22,48,.55) 24px 31px, rgba(212,175,55,.30) 44px 46px, transparent 46px 56px),
+              linear-gradient(#16301f,#16301f); }
+  /* ---------- intro ---------- */
+  .intro { padding:96px 140px 88px; text-align:center; background:#ffffff; }
+  .intro p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .intro p em { color:#7A5C00; font-weight:600; }
+  /* ---------- section heads ---------- */
+  .band-head { text-align:center; padding:88px 120px 48px; }
+  .band-head h2 { margin-top:18px; font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; }
+  .band-head .rule { width:88px; height:2px; margin:28px auto 0; background:#B8860B; }
+  /* ---------- cultures ---------- */
+  .cultures { display:flex; gap:10px; padding:6px 22px 110px; }
+  .ccard { position:relative; width:180px; height:460px; overflow:hidden; background:#111; flex:none; }
+  .ccard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ccard .diptych { display:flex; flex-direction:column; height:100%; }
+  .ccard .diptych img { height:50%; }
+  .ccard .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(4,6,10,.78) 100%); }
+  .ccard .cap { position:absolute; left:0; right:0; bottom:26px; text-align:center; }
+  .ccard .cap .city { font-family:'Cormorant',serif; font-weight:500; font-size:36px; color:#ffffff; line-height:1.1; }
+  .ccard .cap .ctry { margin-top:8px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.32em; text-transform:uppercase; color:#ffffff; }
+  /* ---------- immersive features ---------- */
+  .feature { position:relative; height:880px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.62) 100%); }
+  .feature .tabs { position:absolute; top:42px; left:0; right:0; text-align:center; }
+  .feature .tabs span { display:inline-block; margin:0 6px; padding:11px 24px; border:1px solid rgba(255,255,255,.55);
+                        font-family:'Marcellus',serif; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:#fff;
+                        background:rgba(8,10,16,.28); }
+  .feature .tabs span.on { background:rgba(184,134,11,.28); border-color:#B8860B; color:#ffffff; }
+  .feature .low { position:absolute; left:0; right:0; bottom:72px; text-align:center; padding:0 100px; }
+  .feature h3 { font-family:'Cormorant',serif; font-weight:500; font-size:82px; color:#ffffff; }
+  .feature .sub { margin-top:16px; font-style:italic; font-size:34px; color:#ffffff; }
+  .feature .cta { margin-top:32px; }
+  /* ---------- meaning (editorial writing band) ---------- */
+  .meaning { padding:130px 150px 124px; text-align:center; background:#ffffff; }
+  .meaning .kicker-script { font-family:'Italianno',cursive; font-size:86px; line-height:1.15; color:#7A5C00; }
+  .meaning p { margin-top:32px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .meaning p:first-of-type { margin-top:38px; }
+  .meaning .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; }
+  /* ---------- writing placeholders ---------- */
+  .placeholder { padding:84px 170px 80px; text-align:center; background:#ffffff;
+                 border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .placeholder .num { width:60px; height:60px; margin:0 auto; border:2px solid #B8860B; border-radius:50%;
+                      font-family:'Marcellus',serif; font-size:32px; line-height:58px; color:#7A5C00; text-align:center; }
+  .placeholder .ptitle { margin-top:30px; font-family:'Marcellus',serif; font-size:28px; font-weight:600; letter-spacing:.4em;
+                         text-transform:uppercase; color:#101c30; padding-left:.4em; }
+  .placeholder .pline { margin-top:20px; font-style:italic; font-size:35px; font-weight:500; color:#7A5C00; }
+  /* ---------- favorites ---------- */
+  .favs { display:flex; flex-wrap:wrap; gap:14px; padding:6px 22px 110px; }
+  .fcard { width:296px; flex:none; background:#fff; border:1px solid #e9e4d8; }
+  .fcard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .fcard .body { padding:24px 18px 28px; text-align:center; }
+  .fcard .pname { font-family:'Cormorant',serif; font-weight:600; font-size:29px; line-height:1.25; color:#16233c; min-height:63px; }
+  .fcard .price { margin-top:10px; font-family:'Cormorant',serif; font-weight:700; font-size:27px; color:#7A5C00; }
+  .fcard .store { margin-top:10px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.3em; text-transform:uppercase; color:#5a6472; }
+  .fcard .thanks { margin-top:14px; font-style:italic; font-size:25px; color:#7A5C00; }
+  .fcard .shop { margin-top:16px; }
+  .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
+                   text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
+  .ccard, .fcard { border:5px solid #B8860B;
+                   outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                   box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .fcard { position:relative; }
+  .ccard::after, .fcard::after { content:""; position:absolute; inset:0; pointer-events:none;
+                   box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  /* ---------- footer ---------- */
+  footer { background:#0b1220; text-align:center; padding:88px 120px 66px; }
+  footer .tag { font-style:italic; font-weight:500; font-size:51px; color:#B8860B; }
+  footer .by { margin-top:24px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.22em; color:#e8e4da; }
+  footer .credits { margin-top:40px; font-size:23px; line-height:1.6; color:#7e8798; font-style:italic; }
+  /* ---------- v9 · The Casta Effect brand marks (flat true gold, existing styles only) ---------- */
+  .chrome .side .brand { color:#7A5C00; }
+  .brandseal { display:flex; align-items:center; justify-content:center; gap:28px;
+               padding:24px 140px 48px; background:#ffffff; }
+  .brandseal .bs-rule { width:88px; height:2px; background:#B8860B; flex:none; }
+  .brandseal .bs-word { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em;
+                        text-transform:uppercase; color:#7A5C00; padding-left:.42em; white-space:nowrap; }
+  a.ccard { display:block; text-decoration:none; cursor:pointer; }
+  .feature .brandmark { position:absolute; top:16px; left:0; right:0; text-align:center; z-index:3;
+                        font-family:'Marcellus',serif; font-size:16px; letter-spacing:.34em;
+                        text-transform:uppercase; color:#ffffff; padding-left:.34em; }
+
+  /* ---------- city letter pages ---------- */
+  .chrome .mark a { color:#101c30; text-decoration:none; }
+  .letter { padding:96px 140px 30px; text-align:center; background:#ffffff; }
+  .letter p { margin-top:30px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .letter p em { color:#7A5C00; font-weight:600; }
+  .letter .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; color:#7A5C00; }
+  .photoband { padding:56px 170px 10px; text-align:center; background:#ffffff; }
+  .photoband figure { border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                      box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fff; }
+  .photoband img { width:100%; display:block; }
+  .photoband figcaption { padding:20px 26px 24px; font-style:italic; font-size:25px; line-height:1.45; color:#000000; }
+  .photoband figcaption .cred { display:block; margin-top:8px; font-size:21px; color:#7A5C00; }
+  .table-list { padding:10px 190px 20px; text-align:center; background:#ffffff; }
+  .table-list p { margin-top:22px; font-size:35px; font-weight:600; line-height:1.55; color:#000000; }
+  .table-list p b { color:#7A5C00; font-weight:700; }
+  .recipe { margin:30px 120px 90px; border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+            box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fffdf6; padding:64px 80px 70px; }
+  .recipe .rname { text-align:center; font-family:'Cormorant',serif; font-weight:600; font-size:52px; color:#101c30; }
+  .recipe .rintro { text-align:center; margin-top:16px; font-style:italic; font-size:30px; line-height:1.5; color:#000000; }
+  .recipe h4 { margin-top:44px; font-family:'Marcellus',serif; font-size:25px; font-weight:700; letter-spacing:.42em;
+               text-transform:uppercase; color:#7A5C00; text-align:center; }
+  .recipe ul, .recipe ol { margin-top:24px; padding-left:34px; }
+  .recipe li { font-size:32px; font-weight:600; line-height:1.55; color:#000000; margin-top:10px; }
+  .recipe figure { margin-top:44px; border:5px solid #B8860B; }
+  .recipe figure img { width:100%; display:block; }
+  .recipe figure.dish { outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                        box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .recipe figcaption { padding:16px 22px 18px; font-style:italic; font-size:23px; color:#000000; text-align:center; }
+  .recipe figcaption .cred { display:block; margin-top:6px; font-size:20px; color:#7A5C00; }
+  .events { padding:6px 170px 30px; text-align:center; background:#ffffff; }
+  .events .ev { margin-top:44px; }
+  .events .ev .ename { font-family:'Cormorant',serif; font-weight:600; font-size:40px; color:#101c30; }
+  .events .ev p { margin-top:12px; font-size:33px; font-weight:600; line-height:1.55; color:#000000; }
+  .smallcaps-dark { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#101c30; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  .events .ev .elink { margin-top:18px; }
+  .backband { padding:70px 120px 90px; text-align:center; background:#ffffff; }
+</style>
+</head>
+<body>
+
+  <div class="chrome">
+    <div class="side">The Divine Table</div>
+    <div class="mark"><a href="index.html">CHRISTIANNA&nbsp;CASTA</a></div>
+    <div class="side right"><span class="brand">The Casta Effect</span></div>
+  </div>
+
+  <div class="goldline"></div>
+
+  <section class="feature">
+    <img src="assets/rio-hero.jpg" alt="The Arvore do Rio, Rio's floating Christmas tree, blazing on the Lagoa Rodrigo de Freitas at night">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="low">
+      <h3>Rio de Janeiro</h3>
+      <div class="sub">The tree floats on the water, and so does my city's welcome.</div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <section class="letter">
+    <div class="eyebrow">A Letter from Rio de Janeiro</div>
+    <p>Rio is my city, the city I am from, and my city does Christmas in high summer, with the windows open and the sea warm. We do not stand our Christmas tree in a square. <em>We float it on the water.</em> The Árvore do Rio rises sixty metres from the Lagoa Rodrigo de Freitas, standing on eleven barges joined into one floating base, dressed in more than twenty kilometres of lights. In 2026 she turns thirty years old, and for her anniversary she wears a crown of a three-dimensional star and tells her own story in four phases of light: a time to be born, a time to root, a time to remember, a time to surprise.</p>
+    <p>She was lit on November 28, with the Petrobras Symphony Orchestra playing, fireworks over the lagoon, and, for the first time in her history, a show of drones in the sky. She burns every night until January 6, the Day of the Kings: from seven in the evening until midnight, and until one in the morning on Fridays and Saturdays. Around the lagoon the whole city gathers on the shore, and across the bay, at Botafogo, a second floating tree answers her. On the weekends there are swan boats, food trucks, a fair of gifts, and Santa's house, because in Rio even Christmas likes to be outdoors.</p>
+    <p>Above it all stands Cristo Redentor on Corcovado, and at Christmas time the artist Gaspare Di Caro dresses him in projected light: a robe of deep blue and violet, and the Sacred Heart at his chest. And then, when the lagoon has had its fill of us, we go home, because the Carioca Christmas is a table. The ceia is served late on December 24, the presents wait for midnight, and after the midnight Mass, the Missa do Galo, nobody is in a hurry to sleep. That is my city: light on water, music in the street, and a door that stays open until the last guest is fed.</p>
+    <div class="heart-line">I do not wait to feel love. I cook it, I set it, I serve it.</div>
+  </section>
+
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/rio-cristo.jpg" alt="Cristo Redentor dressed for Christmas in Gaspare Di Caro's projected light: the painted robe, and the Sacred Heart at his chest.">
+      <figcaption>Cristo Redentor dressed for Christmas in Gaspare Di Caro's projected light: the painted robe, and the Sacred Heart at his chest.<span class="cred">Photo by Gaspare Di Caro, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/rio-ceia.jpg" alt="A Brazilian family's Ceia de Natal: the late-night supper table itself, the roasts and dishes standing together, as the ceia has always been served.">
+      <figcaption>A Brazilian family's Ceia de Natal: the late-night supper table itself, the roasts and dishes standing together, as the ceia has always been served.<span class="cred">Photo by Roberta.msa, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">From the Brazilian Table</div>
+    <h2>On the Table</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/rio-collection.jpg" alt="The full Ceia de Natal at her table: the chester golden at the centre, the pernil sliced beside her, farofa, arroz à grega, salpicão, rabanada and panettone, all standing together in the candlelight.">
+      <figcaption>The ceia as she stands at my table: the chester golden at the centre, the pernil sliced beside her, farofa ready to spoon over everything, and the rabanada waiting for Christmas morning.</figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="table-list">
+    <p><b>Peru or chester.</b> the roast turkey, or Brazil's own great holiday bird, golden at the centre of the ceia.</p>
+    <p><b>Pernil.</b> slow-roasted pork leg, sliced for the table, and for sandwiches on Christmas Day.</p>
+    <p><b>Farofa.</b> toasted cassava flour with bacon, raisins and nuts, spooned over everything.</p>
+    <p><b>Rabanada.</b> Brazilian French toast rolled in cinnamon sugar, the taste of Christmas morning.</p>
+    <p><b>Panettone.</b> the Italian Christmas cake Brazil adopted so completely that Brazil is now its largest producer in the world.</p>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">The Recipe</div>
+    <h2>A Hug That Can Travel</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="recipe">
+    <div class="rname">Rabanada, Rio's Christmas Morning Toast</div>
+    <p class="rintro">Every Brazilian grandmother makes these, and every Brazilian child believes his grandmother's are the best. Thick slices of yesterday's bread, bathed in milk, kissed with egg, fried golden, and rolled in cinnamon sugar while they are still warm. Serve them the moment they leave the pan.</p>
+    <figure class="dish">
+      <img src="assets/rio-recipe.jpg" alt="Rabanada on a gold-rimmed platter, rolled in cinnamon sugar, with a cup of coffee beside her.">
+      <figcaption>Rabanada, warm from the pan and rolled in cinnamon sugar: the way Rio wakes up on Christmas morning.</figcaption>
+    </figure>
+    <h4>What You Need</h4>
+    <ul>
+      <li>1 loaf of day-old French bread or brioche, cut into thick slices</li>
+      <li>2 cups whole milk</li>
+      <li>3 tablespoons sugar, plus 1 teaspoon vanilla, for the milk</li>
+      <li>3 eggs, beaten in a shallow dish</li>
+      <li>1 cup sugar mixed with 1 tablespoon ground cinnamon, for rolling</li>
+      <li>Neutral oil, for frying</li>
+      <li>A little orange zest, if your house likes it</li>
+    </ul>
+    <h4>How She Is Made</h4>
+    <ol>
+      <li>Stir the sugar and vanilla into the milk in a shallow dish. Lay in the bread slices and let them drink for a minute on each side; they should be soaked through but not falling apart.</li>
+      <li>Lift each slice, let the extra milk drip away, then pass it through the beaten egg on both sides.</li>
+      <li>Fry in hot oil until deep golden on both sides, about two minutes a side. Work in batches and do not crowd the pan.</li>
+      <li>Drain for a breath on paper, then roll each warm slice in the cinnamon sugar until she shines.</li>
+      <li>Serve at once, with coffee, while the house still smells of cinnamon. In Rio we say the first one belongs to whoever is standing closest to the stove.</li>
+    </ol>
+    <figure>
+      <img src="assets/rio-rabanada.jpg" alt="Rabanadas in a generous home serving, rolled in cinnamon sugar.">
+      <figcaption>Rabanadas in a generous home serving, rolled in cinnamon sugar.<span class="cred">Photo by Melsj, CC0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">Go and See Her</div>
+    <h2>The Season in Rio</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="events">
+    <div class="ev">
+      <div class="ename">The Árvore do Rio, the Floating Tree</div>
+      <p>Lit November 28, 2026, and burning every night until January 6, 2027 on the Lagoa Rodrigo de Freitas: Sunday to Thursday, 7 p.m. to midnight; Fridays and Saturdays, until 1 a.m. Free, from anywhere on the shore.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://riotur.rio/editorial/arvore-do-rio-30-anos/">Riotur, the City's Invitation</a></div>
+    </div>
+    <div class="ev">
+      <div class="ename">The Tree's Own Story</div>
+      <p>Petrobras, the tree's presenting sponsor, tells the thirty-year story of the Árvore do Rio and this anniversary edition, phase of light by phase of light.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://nossaenergia.petrobras.com.br/w/sustentabilidade/arvore-do-rio-lagoa-rodrigo-de-freitas-2026">Petrobras, Her Story</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="backband">
+    <a class="smallcaps-dark" href="index.html">Return to the Christmas Table</a>
+  </div>
+
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <div class="goldline"></div>
+
+  <footer>
+    <div class="tag gold-text">A Hug in a Plate. Love, served daily.</div>
+    <div class="by">© 2026 Christianna Casta · The Casta Effect</div>
+    <div class="credits">Photographs shown under Creative Commons licenses, with gratitude to their photographers: Halley Pacheco de Oliveira · Gaspare Di Caro · Roberta.msa · Melsj, via Wikimedia Commons. The tree photographs show the Árvore do Rio in past seasons; the tree, the lagoon and the hills are the same.</div>
+  </footer>
+
+</body>
+</html>

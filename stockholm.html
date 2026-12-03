@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>Stockholm — A Christmas Letter · Christianna Casta</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  /* v7 · TRUE FLAT COLORS: one flat metallic gold, no gradient text, no text shadows, no see-through */
+  /* v12 · TWO-GOLD LAW (her word, Dec 2, 2026): gold TEXT on light backgrounds is deep antique gold
+     #7A5C00 so it reads at phone size; gold ORNAMENT (frames, lines, rules, underlines) stays bright
+     metallic #B8860B; gold text over photographs is deepened one step to #A67C00. */
+  .gold-text { color:#7A5C00; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; }
+  .smallcaps-link { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#ffffff; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  /* ---------- quiet chrome ---------- */
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; height:1040px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(5,8,14,.42) 0%, rgba(5,8,14,0) 26%, rgba(5,8,14,0) 52%, rgba(5,8,14,.66) 100%); }
+  .hero .name { position:absolute; top:64px; left:0; right:0; text-align:center; white-space:nowrap;
+                font-family:'Cormorant',serif; font-size:70px; font-weight:700; color:#A67C00; -webkit-text-stroke:.6px #A67C00; letter-spacing:.14em; padding-left:.14em; }
+  .hero .low { position:absolute; left:0; right:0; bottom:80px; text-align:center; padding:0 80px; }
+  .hero h1 { font-family:'Cormorant',serif; font-weight:500; font-size:96px; line-height:1.03; color:#ffffff; letter-spacing:.01em; }
+  .hero .sub { margin-top:24px; font-style:italic; font-size:35px; color:#ffffff; }
+  .hero .cta { margin-top:38px; }
+  /* ---------- tartan divider ---------- */
+  .tartan { height:20px;
+            background:
+              repeating-linear-gradient(0deg, transparent 0 24px, rgba(124,18,32,.55) 24px 31px, transparent 31px 56px),
+              repeating-linear-gradient(90deg, transparent 0 24px, rgba(10,22,48,.55) 24px 31px, rgba(212,175,55,.30) 44px 46px, transparent 46px 56px),
+              linear-gradient(#16301f,#16301f); }
+  /* ---------- intro ---------- */
+  .intro { padding:96px 140px 88px; text-align:center; background:#ffffff; }
+  .intro p { margin-top:26px; font-size:36px; font-weight:600; line-height:1.55; color:#000000; }
+  .intro p em { color:#7A5C00; font-weight:600; }
+  /* ---------- section heads ---------- */
+  .band-head { text-align:center; padding:88px 120px 48px; }
+  .band-head h2 { margin-top:18px; font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; }
+  .band-head .rule { width:88px; height:2px; margin:28px auto 0; background:#B8860B; }
+  /* ---------- cultures ---------- */
+  .cultures { display:flex; gap:10px; padding:6px 22px 110px; }
+  .ccard { position:relative; width:180px; height:460px; overflow:hidden; background:#111; flex:none; }
+  .ccard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ccard .diptych { display:flex; flex-direction:column; height:100%; }
+  .ccard .diptych img { height:50%; }
+  .ccard .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(4,6,10,.78) 100%); }
+  .ccard .cap { position:absolute; left:0; right:0; bottom:26px; text-align:center; }
+  .ccard .cap .city { font-family:'Cormorant',serif; font-weight:500; font-size:36px; color:#ffffff; line-height:1.1; }
+  .ccard .cap .ctry { margin-top:8px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.32em; text-transform:uppercase; color:#ffffff; }
+  /* ---------- immersive features ---------- */
+  .feature { position:relative; height:880px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.62) 100%); }
+  .feature .tabs { position:absolute; top:42px; left:0; right:0; text-align:center; }
+  .feature .tabs span { display:inline-block; margin:0 6px; padding:11px 24px; border:1px solid rgba(255,255,255,.55);
+                        font-family:'Marcellus',serif; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:#fff;
+                        background:rgba(8,10,16,.28); }
+  .feature .tabs span.on { background:rgba(184,134,11,.28); border-color:#B8860B; color:#ffffff; }
+  .feature .low { position:absolute; left:0; right:0; bottom:72px; text-align:center; padding:0 100px; }
+  .feature h3 { font-family:'Cormorant',serif; font-weight:500; font-size:82px; color:#ffffff; }
+  .feature .sub { margin-top:16px; font-style:italic; font-size:34px; color:#ffffff; }
+  .feature .cta { margin-top:32px; }
+  /* ---------- meaning (editorial writing band) ---------- */
+  .meaning { padding:130px 150px 124px; text-align:center; background:#ffffff; }
+  .meaning .kicker-script { font-family:'Italianno',cursive; font-size:86px; line-height:1.15; color:#7A5C00; }
+  .meaning p { margin-top:32px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .meaning p:first-of-type { margin-top:38px; }
+  .meaning .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; }
+  /* ---------- writing placeholders ---------- */
+  .placeholder { padding:84px 170px 80px; text-align:center; background:#ffffff;
+                 border-top:2px solid #B8860B; border-bottom:2px solid #B8860B; }
+  .placeholder .num { width:60px; height:60px; margin:0 auto; border:2px solid #B8860B; border-radius:50%;
+                      font-family:'Marcellus',serif; font-size:32px; line-height:58px; color:#7A5C00; text-align:center; }
+  .placeholder .ptitle { margin-top:30px; font-family:'Marcellus',serif; font-size:28px; font-weight:600; letter-spacing:.4em;
+                         text-transform:uppercase; color:#101c30; padding-left:.4em; }
+  .placeholder .pline { margin-top:20px; font-style:italic; font-size:35px; font-weight:500; color:#7A5C00; }
+  /* ---------- favorites ---------- */
+  .favs { display:flex; flex-wrap:wrap; gap:14px; padding:6px 22px 110px; }
+  .fcard { width:296px; flex:none; background:#fff; border:1px solid #e9e4d8; }
+  .fcard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .fcard .body { padding:24px 18px 28px; text-align:center; }
+  .fcard .pname { font-family:'Cormorant',serif; font-weight:600; font-size:29px; line-height:1.25; color:#16233c; min-height:63px; }
+  .fcard .price { margin-top:10px; font-family:'Cormorant',serif; font-weight:700; font-size:27px; color:#7A5C00; }
+  .fcard .store { margin-top:10px; font-family:'Marcellus',serif; font-size:17px; letter-spacing:.3em; text-transform:uppercase; color:#5a6472; }
+  .fcard .thanks { margin-top:14px; font-style:italic; font-size:25px; color:#7A5C00; }
+  .fcard .shop { margin-top:16px; }
+  .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
+                   text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
+  .ccard, .fcard { border:5px solid #B8860B;
+                   outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                   box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .fcard { position:relative; }
+  .ccard::after, .fcard::after { content:""; position:absolute; inset:0; pointer-events:none;
+                   box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  /* ---------- footer ---------- */
+  footer { background:#0b1220; text-align:center; padding:88px 120px 66px; }
+  footer .tag { font-style:italic; font-weight:500; font-size:51px; color:#B8860B; }
+  footer .by { margin-top:24px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.22em; color:#e8e4da; }
+  footer .credits { margin-top:40px; font-size:23px; line-height:1.6; color:#7e8798; font-style:italic; }
+  /* ---------- v9 · The Casta Effect brand marks (flat true gold, existing styles only) ---------- */
+  .chrome .side .brand { color:#7A5C00; }
+  .brandseal { display:flex; align-items:center; justify-content:center; gap:28px;
+               padding:24px 140px 48px; background:#ffffff; }
+  .brandseal .bs-rule { width:88px; height:2px; background:#B8860B; flex:none; }
+  .brandseal .bs-word { font-family:'Marcellus',serif; font-size:25px; font-weight:700; -webkit-text-stroke:.5px #7A5C00; letter-spacing:.42em;
+                        text-transform:uppercase; color:#7A5C00; padding-left:.42em; white-space:nowrap; }
+  a.ccard { display:block; text-decoration:none; cursor:pointer; }
+  .feature .brandmark { position:absolute; top:16px; left:0; right:0; text-align:center; z-index:3;
+                        font-family:'Marcellus',serif; font-size:16px; letter-spacing:.34em;
+                        text-transform:uppercase; color:#ffffff; padding-left:.34em; }
+
+  /* ---------- city letter pages ---------- */
+  .chrome .mark a { color:#101c30; text-decoration:none; }
+  .letter { padding:96px 140px 30px; text-align:center; background:#ffffff; }
+  .letter p { margin-top:30px; font-size:35px; font-weight:600; line-height:1.62; color:#000000; }
+  .letter p em { color:#7A5C00; font-weight:600; }
+  .letter .heart-line { margin-top:44px; font-family:'Italianno',cursive; font-size:80px; line-height:1.25; color:#7A5C00; }
+  .photoband { padding:56px 170px 10px; text-align:center; background:#ffffff; }
+  .photoband figure { border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                      box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fff; }
+  .photoband img { width:100%; display:block; }
+  .photoband figcaption { padding:20px 26px 24px; font-style:italic; font-size:25px; line-height:1.45; color:#000000; }
+  .photoband figcaption .cred { display:block; margin-top:8px; font-size:21px; color:#7A5C00; }
+  .table-list { padding:10px 190px 20px; text-align:center; background:#ffffff; }
+  .table-list p { margin-top:22px; font-size:35px; font-weight:600; line-height:1.55; color:#000000; }
+  .table-list p b { color:#7A5C00; font-weight:700; }
+  .recipe { margin:30px 120px 90px; border:5px solid #B8860B; outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+            box-shadow:0 12px 26px rgba(26,18,2,.24); background:#fffdf6; padding:64px 80px 70px; }
+  .recipe .rname { text-align:center; font-family:'Cormorant',serif; font-weight:600; font-size:52px; color:#101c30; }
+  .recipe .rintro { text-align:center; margin-top:16px; font-style:italic; font-size:30px; line-height:1.5; color:#000000; }
+  .recipe h4 { margin-top:44px; font-family:'Marcellus',serif; font-size:25px; font-weight:700; letter-spacing:.42em;
+               text-transform:uppercase; color:#7A5C00; text-align:center; }
+  .recipe ul, .recipe ol { margin-top:24px; padding-left:34px; }
+  .recipe li { font-size:32px; font-weight:600; line-height:1.55; color:#000000; margin-top:10px; }
+  .recipe figure { margin-top:44px; border:5px solid #B8860B; }
+  .recipe figure img { width:100%; display:block; }
+  .recipe figure.dish { outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                        box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .recipe figcaption { padding:16px 22px 18px; font-style:italic; font-size:23px; color:#000000; text-align:center; }
+  .recipe figcaption .cred { display:block; margin-top:6px; font-size:20px; color:#7A5C00; }
+  .events { padding:6px 170px 30px; text-align:center; background:#ffffff; }
+  .events .ev { margin-top:44px; }
+  .events .ev .ename { font-family:'Cormorant',serif; font-weight:600; font-size:40px; color:#101c30; }
+  .events .ev p { margin-top:12px; font-size:33px; font-weight:600; line-height:1.55; color:#000000; }
+  .smallcaps-dark { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+                    color:#101c30; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:7px; }
+  .events .ev .elink { margin-top:18px; }
+  .backband { padding:70px 120px 90px; text-align:center; background:#ffffff; }
+</style>
+</head>
+<body>
+
+  <div class="chrome">
+    <div class="side">The Divine Table</div>
+    <div class="mark"><a href="index.html">CHRISTIANNA&nbsp;CASTA</a></div>
+    <div class="side right"><span class="brand">The Casta Effect</span></div>
+  </div>
+
+  <div class="goldline"></div>
+
+  <section class="feature">
+    <img src="assets/stockholm-hero.jpg" alt="The Stortorget Christmas market in Gamla Stan, red stalls under the old square's painted facades">
+    <div class="shade"></div>
+    <div class="brandmark">The Casta Effect</div>
+    <div class="low">
+      <h3>Stockholm</h3>
+      <div class="sub">She carried the light, and the food, herself.</div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <section class="letter">
+    <div class="eyebrow">A Letter from Stockholm</div>
+    <p>Stockholm in December is dark by the middle of the afternoon, and the city answers the dark the way I answer everything: <em>with light, and with food.</em> More than forty streets and squares are dressed in Christmas lights from the middle of November until the middle of January. In Gamla Stan, the Old Town, red wooden stalls fill the little square of Stortorget under the Nobel Prize Museum, a market the city traces back to 1837, the oldest in Sweden. Across the water on Djurgården, Skansen, the open-air museum of old Swedish houses, has held its Christmas market since 1903: bonfires, hand-dipped candles, waffles, roasted almonds, and glögg steaming in the cold.</p>
+    <p>And then, on December 13, the whole city stops for Lucia. A girl in a white gown and a crown of candles leads the singing through churches, schools and squares, her attendants carrying candles in their hands, and behind them come the saffron buns. At Skansen, where the first Lucia procession was held in 1893, students sing on the Solliden stage on December 12 and 13, and the old church fills with candlelight. I love this city for her, because Lucia is my own love language wearing light: one girl, both hands full, serving a dark street.</p>
+    <p>The Swedish table is the julbord, the great Christmas Eve buffet, eaten slowly and in courses: the pickled herring and the gravlax first, then the Christmas ham, then the meatballs and the little sausages, with gingerbread and saffron buns all season long. Stockholm does not fight her winter. She sets a longer table inside it.</p>
+    <div class="heart-line">A candle, a flower, a folded napkin: that is a love letter written in objects.</div>
+  </section>
+
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/stockholm-lucia.jpg" alt="A Lucia procession singing its way along Sergelgatan in central Stockholm: white gowns, red sashes, candles in hand, the Lucia herself crowned.">
+      <figcaption>A Lucia procession singing its way along Sergelgatan in central Stockholm: white gowns, red sashes, candles in hand, the Lucia herself crowned.<span class="cred">Photo by AleWi, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/stockholm-julbord.jpg" alt="A Swedish julbord laid out in full: herring, ham, meatballs and breads, the table the whole celebration gathers around.">
+      <figcaption>A Swedish julbord laid out in full: herring, ham, meatballs and breads, the table the whole celebration gathers around.<span class="cred">Photo by Holger.Ellgaard, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">From the Swedish Table</div>
+    <h2>On the Table</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="photoband">
+    <figure>
+      <img src="assets/stockholm-table.jpg" alt="The julbord in full: gravlax with dill and lemon, glass bowls of pickled herring, the glazed Christmas ham, meatballs, Jansson's temptation, little sausages, cheeses and breads, with candles lit all along the table and snow falling outside the windows.">
+      <figcaption>The julbord in full: gravlax and pickled herring to open, then the glazed ham, the meatballs and Jansson's temptation, the cheeses, the breads, and candles standing watch over all of it. This is how Stockholm answers the dark, with a table that keeps on giving.</figcaption>
+    </figure>
+  </section>
+  <div class="goldline"></div>
+  <section class="table-list">
+    <p><b>Julbord.</b> the great Christmas Eve buffet, eaten in courses, from pickled herring and gravlax to the Christmas ham, the meatballs and the little sausages.</p>
+    <p><b>Lussekatter.</b> the S-shaped saffron buns with two raisins, baked for Lucia on December 13 and eaten all December.</p>
+    <p><b>Pepparkakor.</b> thin gingerbread biscuits, served with the Lucia procession and all season long.</p>
+    <p><b>Glögg.</b> hot mulled wine, ladled steaming at the markets, with roasted almonds beside it.</p>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">The Recipe</div>
+    <h2>A Hug That Can Travel</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="recipe">
+    <div class="rname">Lussekatter, Lucia's Saffron Buns</div>
+    <p class="rintro">Golden as candlelight, shaped like an S, with a raisin curled into each end. Sweden bakes them for Lucia on December 13, when the darkest week of the year gets its crown of light. The saffron is not decoration; it is the sun, remembered in dough.</p>
+    <figure class="dish">
+      <img src="assets/stockholm-recipe.jpg" alt="Lussekatter, the S-shaped saffron buns, with a tall lit candle in a gold holder.">
+      <figcaption>Lussekatter, golden with saffron and still warm from the oven: the buns Lucia carries into the dark morning.</figcaption>
+    </figure>
+    <h4>What You Need</h4>
+    <ul>
+      <li>1 cup warm whole milk</li>
+      <li>1/2 teaspoon saffron threads, lightly crushed</li>
+      <li>1/2 cup butter, melted</li>
+      <li>4 to 4 1/2 cups all-purpose flour</li>
+      <li>1/4 cup sugar</li>
+      <li>2 1/4 teaspoons active dry yeast (one packet)</li>
+      <li>1/2 teaspoon salt</li>
+      <li>1 egg for the dough, 1 egg beaten for the wash</li>
+      <li>Raisins, two for every bun</li>
+    </ul>
+    <h4>How She Is Made</h4>
+    <ol>
+      <li>Steep the saffron in the warm milk for twenty minutes, until the milk is deep gold. Stir in the melted butter.</li>
+      <li>Mix the flour, sugar, yeast and salt. Pour in the saffron milk and the egg, and knead until the dough is smooth and soft, about eight minutes. Cover and let her rise until doubled, about forty-five minutes.</li>
+      <li>Divide the dough into about twenty-four pieces. Roll each into a rope and curl both ends inward, in opposite directions, to make the S. Set a raisin in the heart of each curl.</li>
+      <li>Let the buns rise again, thirty minutes. Brush with the beaten egg.</li>
+      <li>Bake at 375°F (190°C) for twelve to fifteen minutes, until golden and shining. Serve warm, with coffee or glögg, on the darkest afternoon of the year.</li>
+    </ol>
+    <figure>
+      <img src="assets/stockholm-lussekatter.jpg" alt="Lussekatter, the S-shaped saffron buns with their two raisins, baked for Lucia.">
+      <figcaption>Lussekatter, the S-shaped saffron buns with their two raisins, baked for Lucia.<span class="cred">Photo by Erik Forsberg, CC BY 2.0, via Wikimedia Commons</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="band-head">
+    <div class="eyebrow">Go and See Her</div>
+    <h2>The Season in Stockholm</h2>
+    <div class="rule"></div>
+  </div>
+  <section class="events">
+    <div class="ev">
+      <div class="ename">Skansen's Christmas Market</div>
+      <p>Held since 1903 among the historic houses: handicrafts, sweets, hand-dipped candles and glögg. Fridays to Sundays, November 27 to December 20, 2026, 10 a.m. to 5 p.m. (Sundays to 4 p.m.).</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.skansen.se/en/see-and-do/holidays-and-traditions/christmas-market/">Skansen, the Market</a></div>
+    </div>
+    <div class="ev">
+      <div class="ename">Lucia at Skansen</div>
+      <p>Skansen held its first Lucia procession in 1893. In 2026 the students of Stockholms Musikgymnasium sing on the Solliden stage at 2 p.m. on December 12 and 13, with Lucia concerts in the Seglora Church.</p>
+      <div class="elink"><a class="smallcaps-dark" href="https://www.skansen.se/en/see-and-do/holidays-and-traditions/christmas/">Skansen, Christmas</a></div>
+    </div>
+  </section>
+
+  <div class="goldline"></div>
+
+  <div class="backband">
+    <a class="smallcaps-dark" href="index.html">Return to the Christmas Table</a>
+  </div>
+
+  <div class="goldline"></div>
+
+  <div class="tartan"></div>
+
+  <div class="goldline"></div>
+
+  <footer>
+    <div class="tag gold-text">A Hug in a Plate. Love, served daily.</div>
+    <div class="by">© 2026 Christianna Casta · The Casta Effect</div>
+    <div class="credits">Photographs shown under Creative Commons licenses, with gratitude to their photographers: Michael Caven · AleWi · Holger.Ellgaard · Erik Forsberg, via Flickr and Wikimedia Commons.</div>
+  </footer>
+
+</body>
+</html>
