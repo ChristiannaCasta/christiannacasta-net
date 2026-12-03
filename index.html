@@ -119,6 +119,14 @@
   .fcard .shop { margin-top:16px; }
   .fcard .shop a { font-family:'Marcellus',serif; font-size:22px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#101c30;
                    text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:4px; }
+  /* ---------- books (one cover door to the Divine Table books page; her order Dec 3, 2026) ---------- */
+  .bookdoor { text-align:center; padding:30px 22px 76px; }
+  .bookdoor a.cover { display:inline-block; position:relative; border:5px solid #B8860B;
+                      outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
+                      box-shadow:0 12px 26px rgba(26,18,2,.24); }
+  .bookdoor a.cover::after { content:""; position:absolute; inset:0; pointer-events:none;
+                             box-shadow:inset 0 0 0 2px rgba(240,222,176,.9), inset 0 0 0 4px rgba(110,79,16,.45); }
+  .bookdoor a.cover img { display:block; width:360px; max-width:80vw; height:auto; }
   /* ---------- gold frames (Gold Frame Law: every picture smaller than the full page width is framed in gold; v7 flat true gold) ---------- */
   .ccard, .fcard { border:5px solid #B8860B;
                    outline:1px solid rgba(110,79,16,.55); outline-offset:3px;
@@ -344,6 +352,18 @@
     <p>For at the close of a long day, a long week, a long year, all those sighs and all those smiles and all those hugs upon a plate do not vanish. They accumulate. They truly accumulate.</p>
     <p>They become a beautiful life. And a divine table, in your own home.</p>
   </section>
+
+  <!-- BAND · THE DIVINE TABLE BOOKS (her order Dec 3, 2026: one cover door; the cover opens the Divine Table books page, the three books stand as cards inside that page) -->
+  <div class="band-head" id="books">
+    <div class="eyebrow">From the Collection</div>
+    <h2>The Divine Table Books</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="goldline"></div>
+  <section class="bookdoor">
+    <a class="cover" href="https://christiannacasta.github.io/the-divine-table/"><img src="assets/divine-table-cover.jpg" alt="The Divine Table series cover: a marble goddess overlooking a Mediterranean terrace, gold lettering, Christianna Casta"></a>
+  </section>
+  <div class="goldline"></div>
 
   <!-- BAND 4 · HER FAVORITES, WITH THANKS -->
   <div class="band-head" id="favorites">
