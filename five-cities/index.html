@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=960">
+<title>Christmas in Five Cities · A House Journal · Christianna Casta</title>
+<style>
+  @font-face { font-family:'Marcellus'; src:url('../fonts/Marcellus-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Italianno'; src:url('../fonts/Italianno-Regular.ttf') format('truetype'); }
+  @font-face { font-family:'Cormorant'; src:url('../fonts/CormorantGaramond-Regular.ttf') format('truetype'); font-weight:300 700; }
+  @font-face { font-family:'Cormorant'; src:url('../fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style:italic; font-weight:300 700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#ffffff; }
+  body { width:960px; margin:0 auto; background:#ffffff; color:#000000;
+         font-family:'Cormorant','Noto Serif',serif; -webkit-font-smoothing:antialiased; }
+  .goldline { height:3px; background:#B8860B; }
+  .eyebrow { font-family:'Marcellus',serif; font-size:25px; font-weight:700; letter-spacing:.42em; text-transform:uppercase; color:#7A5C00; text-align:center; }
+  .chrome { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 30px;
+            border-bottom:1px solid #e7e2d8; background:#ffffff; }
+  .chrome .side { font-family:'Marcellus',serif; font-size:19px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#5a6472; width:255px; white-space:nowrap; }
+  .chrome .side.right { text-align:right; }
+  .chrome .mark { font-family:'Marcellus',serif; font-size:28px; letter-spacing:.20em; color:#101c30; text-align:center; }
+  .hero { position:relative; height:900px; overflow:hidden; background:#0c0f14; }
+  .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.38) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 52%, rgba(5,8,14,.68) 100%); }
+  .hero .low { position:absolute; left:0; right:0; bottom:110px; text-align:center; padding:0 80px; }
+  .hero .eyebrow { color:#e9cf9a; }
+  .hero h1 { margin-top:20px; font-family:'Cormorant',serif; font-weight:500; font-size:88px; line-height:1.04; color:#ffffff; }
+  .hero .sub { margin-top:22px; font-style:italic; font-weight:700; font-size:36px; color:#ffffff; line-height:1.4; }
+  .music-btn { position:absolute; left:50%; transform:translateX(-50%); bottom:34px; z-index:5;
+    font-family:'Marcellus',serif; font-size:19px; letter-spacing:.14em; text-transform:uppercase;
+    color:#e9cf9a; background:rgba(10,10,10,.55); border:1px solid #b8860b; border-radius:999px;
+    padding:13px 30px; cursor:pointer; white-space:nowrap; }
+  .music-btn:hover { background:rgba(10,10,10,.78); }
+  .writing { padding:90px 150px 84px; text-align:center; background:#ffffff; }
+  .writing .script { font-family:'Italianno',cursive; font-size:84px; line-height:1.15; color:#7A5C00; }
+  .writing p { margin-top:28px; font-size:35px; font-weight:600; line-height:1.6; color:#000000; text-align:left; }
+  .writing p.center { text-align:center; }
+  .writing .heart-line { margin-top:40px; font-family:'Italianno',cursive; font-size:78px; line-height:1.25; color:#101c30; text-align:center; }
+  .writing .sign { margin-top:36px; font-size:35px; font-weight:600; text-align:center; }
+  .framed { padding:0 110px; }
+  .framed img { width:100%; display:block; border:3px solid #B8860B; outline:1px solid #7A5C00; outline-offset:6px; }
+  .feature { position:relative; height:760px; overflow:hidden; background:#0c0f14; }
+  .feature img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,8,14,.30) 0%, rgba(5,8,14,0) 30%, rgba(5,8,14,0) 55%, rgba(5,8,14,.64) 100%); }
+  .feature .low { position:absolute; left:0; right:0; bottom:64px; text-align:center; padding:0 100px; }
+  .feature .when { font-family:'Marcellus',serif; font-size:22px; letter-spacing:.34em; text-transform:uppercase; color:#e9cf9a; }
+  .feature h3 { margin-top:16px; font-family:'Cormorant',serif; font-weight:500; font-size:74px; color:#ffffff; }
+  .feature .sub { margin-top:14px; font-style:italic; font-size:33px; color:#ffffff; line-height:1.45; }
+  .chapter { padding:90px 150px 30px; text-align:center; }
+  .chapter .num { font-family:'Marcellus',serif; font-size:24px; letter-spacing:.4em; text-transform:uppercase; color:#7A5C00; }
+  .chapter h2 { margin-top:16px; font-family:'Cormorant',serif; font-weight:500; font-size:76px; color:#101c30; }
+  .chapter .rule { width:88px; height:2px; margin:26px auto 0; background:#B8860B; }
+  .chapter .standfirst { margin-top:30px; font-style:italic; font-size:37px; font-weight:600; color:#7A5C00; }
+  .body-text { padding:36px 150px 10px; }
+  .body-text p { margin-top:26px; font-size:35px; font-weight:600; line-height:1.6; color:#000000; }
+  .body-text h4 { margin-top:56px; font-family:'Marcellus',serif; font-size:26px; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:#101c30; text-align:center; }
+  .table-list { padding:30px 190px 10px; }
+  .table-list .row { display:flex; justify-content:space-between; gap:30px; padding:18px 0; border-bottom:1px solid #e7e2d8; }
+  .table-list .dish { font-size:34px; font-weight:700; color:#101c30; }
+  .table-list .note { font-size:32px; font-style:italic; color:#5a6472; text-align:right; }
+  .visit { text-align:center; padding:26px 0 6px; }
+  .visit a { font-family:'Marcellus',serif; font-size:21px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#7A5C00; text-decoration:none; border-bottom:2px solid #B8860B; padding-bottom:6px; }
+  .shop { padding:30px 170px 10px; }
+  .shop .item { padding:26px 0; border-bottom:1px solid #e7e2d8; text-align:left; }
+  .shop .item a { font-family:'Cormorant',serif; font-size:36px; font-weight:700; color:#101c30; text-decoration:none; }
+  .shop .item .house { font-family:'Marcellus',serif; font-size:19px; letter-spacing:.3em; text-transform:uppercase; color:#7A5C00; }
+  .shop .item p { margin-top:8px; font-size:32px; font-weight:600; line-height:1.5; color:#000000; }
+  .books { padding:90px 150px 84px; text-align:center; }
+  .books img { width:360px; display:block; margin:34px auto 0; border:3px solid #B8860B; outline:1px solid #7A5C00; outline-offset:6px; }
+  .books p { margin-top:30px; font-size:35px; font-weight:600; line-height:1.6; }
+  .closing { padding:96px 150px 40px; text-align:center; }
+  .closing .tag { font-family:'Italianno',cursive; font-size:86px; color:#7A5C00; line-height:1.2; }
+  .closing .name { margin-top:30px; font-family:'Marcellus',serif; font-size:30px; letter-spacing:.24em; text-transform:uppercase; color:#101c30; }
+  .footer { padding:54px 100px 70px; text-align:center; }
+  .footer .tag { font-family:'Italianno',cursive; font-size:64px; color:#7A5C00; }
+  .footer .copy { margin-top:18px; font-family:'Marcellus',serif; font-size:20px; letter-spacing:.18em; color:#5a6472; }
+</style>
+</head>
+<body>
+<div class="chrome">
+  <div class="side">The Divine Table</div>
+  <div class="mark">CHRISTIANNA CASTA</div>
+  <div class="side right">The Casta Effect</div>
+</div>
+
+<div class="hero">
+  <img src="hero.jpg" alt="A limestone country house at dusk, dressed for Christmas">
+  <div class="shade"></div>
+  <div class="low">
+    <div class="eyebrow">A House Journal</div>
+    <h1>Christmas in Five Cities</h1>
+    <div class="sub">London. Paris. Rome. Lisbon. New York. The foods I love, the rooms I would dress, and the pieces I return to at Frontgate, Perigold, and Horchow.</div>
+  </div>
+  <button class="music-btn" id="musicBtn" type="button">Play Christmas Music</button>
+</div>
+<div class="goldline"></div>
+
+<div class="writing">
+  <div class="script">A letter, before the cities</div>
+  <p>Stay, if staying is your joy. The fire has already decided the evening, and there is nothing more complete than a house that expects you.</p>
+  <p>There is a kindness in remaining. The chair knows you. The table is already yours. I would never argue a person out of that, for home at Christmas is one of the few old wishes that still comes true.</p>
+  <p>And yet I will tell you something I wish had been told to me sooner, and told beautifully. Christmas does not ask you to refuse the world. A journey in December is not a smaller feast. It is the feast, carried into another room. The cities know this. They dress for it as carefully as any house.</p>
+  <p>London puts a wreath on a black door as if the street itself were expecting you. Paris edits the night down to glass, oysters, and a candle. In Rome the stone is still warm at the hour the fish goes into the oven. Lisbon keeps the last blue of the day in its tiles, and the port in small glasses. New York, when the windows turn gold, becomes a long corridor of other people&#x27;s fires. To walk it is a kind of belonging.</p>
+  <p>So the secret is a simple one. You do not betray the table by leaving it. You enlarge it. Go for the hour when a city is more generous than a living room. Come home after, if home is waiting, and bring back a ribbon, a taste, the memory of a castle standing in mist. The people you love will receive all of it, because you left, and because you returned.</p>
+  <p>What follows is the record of that leaving. Five cities. The foods I set. The rooms I would dress. The wreaths, the deer, the nutcrackers, and the trees I would live with. With thanks to Frontgate, Perigold, and Horchow.</p>
+</div>
+
+<div class="framed"><img src="author-table.jpg" alt="A tartan Christmas table with candles, red roses, and a place kept ready"></div>
+
+<div class="writing">
+  <div class="script">The table I keep ready</div>
+  <p class="center">My dear guests,</p>
+  <p>If you have found your way to this page, then in my heart you are already family I had not met yet. That is how my door has always worked. All my life I have cooked for ten when only three or four chairs were filled, because a table that is ready for more is a table that is ready for love. So many evenings, just as I was about to serve, the doorbell would ring at seven o&#x27;clock, and someone who had only passed by to say hello would stay for dinner. They always stayed. There was always a plate.</p>
+  <div class="heart-line">I do not wait to feel love. I cook it, I set it, I serve it.</div>
+  <p>This Christmas I am walking through five cities and setting one long table through all of them. London, Paris, Rome, Lisbon, and New York. A recipe is a hug that can travel. A castle is a reason to leave the house. A candle, a flower, a folded napkin: that is a love letter in objects, and the details are where love lives.</p>
+  <p>There is always room for one more at my table. Tonight, that one more is you.</p>
+  <div class="sign">With all my heart, Christianna Casta</div>
+</div>
+<div class="goldline"></div>
+
+<div class="feature">
+  <img src="walk-london.jpg" alt="London at four o'clock">
+  <div class="shade"></div>
+  <div class="low"><div class="when">Four o&#x27;clock</div><h3>Leave the house</h3><div class="sub">Go before the pubs fill. The black doors are already lit. You are still in your coat, and that is the pleasure. Home can wait one hour.</div></div>
+</div>
+<div class="chapter"><div class="num">01 · England</div><h2>London</h2><div class="rule"></div><div class="standfirst">The door speaks first</div></div>
+<div class="body-text">
+  <p>London taught me that a house should be quiet and then generous. The fire is already decided before anyone arrives. Mahogany holds the light. Tartan is not a costume here. It is a blanket that has earned its place on the chair.</p>
+  <p>I set this table the English way: certain, not fussy. A roast with a sharp horseradish cream. Sprouts, but only if they have met chestnuts and butter. Pudding carried in still breathing a little brandy. Stilton. Port that has been waiting longer than the guests.</p>
+  <h4>The longer story</h4>
+  <p>The English Christmas people picture is not medieval. It is Victorian, and it is younger than the city. Henry Cole printed the first commercial Christmas card in 1843. Carolers, crackers, the roast, the pudding carried in. That theater was assembled in the nineteenth century and then mistaken for eternity.</p>
+  <p>The tree came from Germany with Prince Albert, and Britain learned it from a picture made at Windsor. If you only walk London, you miss the grandmother of the tree in your own window. Windsor is the longer journey. An afternoon train. The round tower. Then back to a door in town that has bothered to hang a wreath.</p>
+  <h4>On the table</h4>
+</div>
+<div class="table-list">
+  <div class="row"><div class="dish">Roast beef</div><div class="note">Horseradish, not a sweet glaze</div></div>
+  <div class="row"><div class="dish">Sprouts &amp; chestnuts</div><div class="note">Butter, black pepper, restraint</div></div>
+  <div class="row"><div class="dish">Christmas pudding</div><div class="note">Brandy, cream on the side</div></div>
+  <div class="row"><div class="dish">Stilton &amp; port</div><div class="note">The last hour of the room</div></div>
+</div>
+<div class="body-text">
+  <h4>In the house</h4>
+  <p>Outside, the door does the greeting. A wreath heavy enough to mean it. Nutcrackers at attention, as if a small regiment never left. On the gravel, gold deer catching the last of the light.</p>
+</div>
+<div class="framed" style="margin-top:44px;"><img src="london.jpg" alt="London dressed for Christmas"></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="feature">
+  <img src="walk-paris.jpg" alt="Paris after the lamps">
+  <div class="shade"></div>
+  <div class="low"><div class="when">After the lamps</div><h3>Leave the house</h3><div class="sub">Go when the shops have just turned their mirrors toward the street. You do not need a plan. You need oysters, a serious glass, and a city that edits itself.</div></div>
+</div>
+<div class="chapter"><div class="num">02 · France</div><h2>Paris</h2><div class="rule"></div><div class="standfirst">Glass, gold, and oysters</div></div>
+<div class="body-text">
+  <p>Paris does not decorate. Paris edits. One mirror, a few candles, a ribbon no wider than a finger. I would rather have six perfect ornaments than a tree that looks like it tried.</p>
+  <p>The meal is cold and bright before it is sweet. Oysters. Champagne that is serious. Then the bûche, dark, with a little gold leaf if the day has been kind. Marrons glacés for anyone who stays past midnight and still wants a conversation.</p>
+  <h4>The longer story</h4>
+  <p>The bûche remembers a fire. Before it was chocolate, the bûche de Noël was a log large enough to last the twelve nights, lit on Christmas Eve and kept, carefully, so the house would not go dark. The cake is a memory of that log: rolled, ridged like bark, sometimes still dusted to look like ash.</p>
+  <p>Réveillon is the meal after midnight mass, or instead of it. Oysters, foie if you are that house, champagne, then the cake. Paris does this in apartments. The château an hour away does it with a hundred trees under a dome. Both are France. One of them is the reason to leave the arrondissement.</p>
+  <h4>On the table</h4>
+</div>
+<div class="table-list">
+  <div class="row"><div class="dish">Oysters</div><div class="note">Lemon, mignonette, nothing else</div></div>
+  <div class="row"><div class="dish">Champagne</div><div class="note">A grower, if I can find one</div></div>
+  <div class="row"><div class="dish">Bûche de Noël</div><div class="note">Dark chocolate, gold leaf</div></div>
+  <div class="row"><div class="dish">Marrons glacés</div><div class="note">With coffee, never with rush</div></div>
+</div>
+<div class="body-text">
+  <h4>In the house</h4>
+  <p>Camellias instead of a pile of red. Mercury glass kept in a bowl, not scattered. The star at the top should look like jewelry, which is why I go looking at Perigold before I go looking anywhere else.</p>
+</div>
+<div class="framed" style="margin-top:44px;"><img src="paris.jpg" alt="Paris dressed for Christmas"></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="feature">
+  <img src="walk-rome.jpg" alt="Rome on Christmas Eve">
+  <div class="shade"></div>
+  <div class="low"><div class="when">Christmas Eve, early</div><h3>Leave the house</h3><div class="sub">The stone is still warm from the day. Somewhere a fish is in the oven and a church door is open. You can smell orange peel before you see the table.</div></div>
+</div>
+<div class="chapter"><div class="num">03 · Italy</div><h2>Rome</h2><div class="rule"></div><div class="standfirst">Marble, olive, midnight</div></div>
+<div class="body-text">
+  <p>Rome keeps Christmas Eve on the fish, and Christmas Day on the sweetness. I love that split. The room stays pale: plaster, linen, brass, a branch of olive. The spectacle is the food, not the tinsel.</p>
+  <p>A whole fish, lemon, good oil. Citrus on the table because the city is never far from an orange tree. Panettone after midnight, torn, not sliced into sad triangles. If the table can bear one more sweet thing, pangiallo, Rome&#x27;s own cake of honey, dried fruit, and nuts, cut in small pieces and eaten slowly.</p>
+  <h4>The longer story</h4>
+  <p>The nativity people set in a niche has a birthday. In 1223, at Greccio, Francis of Assisi asked for a manger, hay, an ox, and an ass, so the village could see the story instead of only hearing it. That living scene is the ancestor of the presepe. Rome took the idea and built it into whole streets: the 18th-century Neapolitan figures, the cork hills, the tavern at the edge of Bethlehem.</p>
+  <p>The feast does not end on the 25th. On the 6th of January La Befana, the old woman on the broom, finishes what the season started. Between those dates the city belongs to walkers. Cross the bridge of angels at dusk. The tomb of an emperor is now a castle, and the river is carrying the lights.</p>
+  <h4>On the table</h4>
+</div>
+<div class="table-list">
+  <div class="row"><div class="dish">Pesce al forno</div><div class="note">Lemon, olive oil, herbs</div></div>
+  <div class="row"><div class="dish">Citrus &amp; olives</div><div class="note">On the marble, not in a centerpiece</div></div>
+  <div class="row"><div class="dish">Panettone</div><div class="note">Torn, with mascarpone</div></div>
+  <div class="row"><div class="dish">Pangiallo</div><div class="note">Honey, dried fruit, and nuts. Rome&#x27;s own cake</div></div>
+</div>
+<div class="body-text">
+  <h4>In the house</h4>
+  <p>A presepe belongs in a niche, lit, not performed. Brass candlesticks. Ivory linen. The tree, if there is one, stands against stone the way a column does, tall, calm, and finished with a star that has weight.</p>
+</div>
+<div class="framed" style="margin-top:44px;"><img src="rome.jpg" alt="Rome dressed for Christmas"></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="feature">
+  <img src="walk-lisbon.jpg" alt="Lisbon at blue hour">
+  <div class="shade"></div>
+  <div class="low"><div class="when">Blue hour</div><h3>Leave the house</h3><div class="sub">The tiles keep the last color of the day. The river does the rest. Order the salt cod. Do not rush the port. Then look up the hill.</div></div>
+</div>
+<div class="chapter"><div class="num">04 · Portugal</div><h2>Lisbon</h2><div class="rule"></div><div class="standfirst">Salt, tile, and port</div></div>
+<div class="body-text">
+  <p>Lisbon is the Christmas I crave when the other cities have been too gilded. Azulejo on one wall. Copper on the table. A cake that looks like a jewel box and tastes like citrus peel and patience.</p>
+  <p>Bacalhau, always, and I want it as a gratin when the night is cold: natas, potato, the salt cod that has been soaking since yesterday. Bolo-rei in the center, candied fruit like stained glass. A small glass of port. No one needs a speech.</p>
+  <h4>The longer story</h4>
+  <p>Salt cod is a map of the empire that went looking for it. The Portuguese dried cod on the wind of Newfoundland and brought it home to a coast that already knew salt. Christmas without bacalhau is, for many houses, not Christmas. The gratin, com natas, is the soft version, cream and potato, a winter dish in a city that rarely snows.</p>
+  <p>Bolo-rei is the king cake, eaten from Christmas toward Epiphany, jeweled with candied fruit, hiding a fava bean and a small prize the way other countries hide them in the galette. The hill above the city has its own king&#x27;s dream: Pena, built by a German prince who married a Portuguese queen and wanted the mist to look like a story.</p>
+  <h4>On the table</h4>
+</div>
+<div class="table-list">
+  <div class="row"><div class="dish">Bacalhau com natas</div><div class="note">Copper dish, browned top</div></div>
+  <div class="row"><div class="dish">Bolo-rei</div><div class="note">Candied fruit, a crown, not a cupcake</div></div>
+  <div class="row"><div class="dish">Port</div><div class="note">Small glasses, long evening</div></div>
+  <div class="row"><div class="dish">Broa</div><div class="note">If I want the country in the city</div></div>
+</div>
+<div class="body-text">
+  <h4>In the house</h4>
+  <p>Less greenery than London, more flower than Paris. White roses, a cedar wreath, ribbon that does not shout. This is where Horchow&#x27;s botanicals feel right. Made, but with a hand still in them.</p>
+</div>
+<div class="framed" style="margin-top:44px;"><img src="lisbon.jpg" alt="Lisbon dressed for Christmas"></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="feature">
+  <img src="walk-newyork.jpg" alt="New York when the windows turn gold">
+  <div class="shade"></div>
+  <div class="low"><div class="when">When the windows turn gold</div><h3>Leave the house</h3><div class="sub">The sidewalk is quiet enough to hear your own coat. You are walking toward a room that is not yours. That is why you left home.</div></div>
+</div>
+<div class="chapter"><div class="num">05 · America</div><h2>New York</h2><div class="rule"></div><div class="standfirst">The house that holds the others</div></div>
+<div class="body-text">
+  <p>New York is where I put the five cities in one room and ask them to behave. Navy walls. Brass light. A fir dressed only in gold, cream, and old glass. Ivory ribbon, wide, and then stop.</p>
+  <p>Oysters first, because Paris came to dinner. Then a standing rib, because London did. Eggnog cut with bourbon, not with sugar. Gingerbread for whoever is still young enough to want it. The roast rests. So does the room.</p>
+  <h4>The longer story</h4>
+  <p>The American tree is an immigrant. The same picture that taught London, of the royal family around a fir at Windsor, crossed the Atlantic in magazines and in German parlors. By the end of the nineteenth century a tree in a New York window was no longer foreign. It was the country&#x27;s idea of itself.</p>
+  <p>What New York adds is the walk. Other cities give you a castle an hour away. This one gives you a street of brownstones where every door has agreed, privately, to try. You do not need a ticket. You need a coat and the hour when the windows go gold and you are still outside.</p>
+  <h4>On the table</h4>
+</div>
+<div class="table-list">
+  <div class="row"><div class="dish">Oysters</div><div class="note">Before anyone sits all the way down</div></div>
+  <div class="row"><div class="dish">Standing rib roast</div><div class="note">Salt, pepper, a long rest</div></div>
+  <div class="row"><div class="dish">Eggnog</div><div class="note">Bourbon, nutmeg, no carnival</div></div>
+  <div class="row"><div class="dish">Gingerbread</div><div class="note">For the late, sweet hour</div></div>
+</div>
+<div class="body-text">
+  <h4>In the house</h4>
+  <p>This is the collection, worn as a uniform. Deer on the approach. Nutcrackers at the door. One serious tree. Ornament sets chosen like jewelry, not like a bin. Frontgate outside. Perigold on the branches. Horchow in the flowers and the ribbon.</p>
+</div>
+<div class="framed" style="margin-top:44px;"><img src="newyork.jpg" alt="New York dressed for Christmas"></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="chapter"><div class="num">Europe, dressed</div><h2>The Castles</h2><div class="rule"></div>
+<div class="standfirst">A city is a table. A castle is a reason to take the train.</div></div>
+<div class="body-text">
+  <p>These five are the ones I would leave home for: Windsor, because the tree began there; Vaux-le-Vicomte, because beauty once got a man arrested; Heidelberg, because a ruin can host a winter; Pena, because the mist is enough; Castel Sant&#x27;Angelo, because a tomb can learn to wear light.</p>
+  <p>The photographs are studies made for this journal. The mood of each place, not official pictures.</p>
+</div>
+
+<div class="framed" style="margin-top:50px;"><img src="castle-windsor.jpg" alt="Windsor Castle"></div>
+<div class="chapter"><div class="num">Berkshire · An afternoon out of London</div><h2 style="font-size:60px;">Windsor</h2><div class="rule"></div></div>
+<div class="body-text">
+  <p>Windsor is older than the feast we now call English. Around 1070 William the Conqueror took the chalk hill above the Thames because a king should see the river. The round tower is still the picture of the place. Kings have been born, imprisoned, and buried inside these walls for almost a thousand years.</p>
+  <p>The Christmas in your own window has a grandmother here. Prince Albert brought a German tree into the castle. In December 1848 the Illustrated London News printed Victoria, Albert, and the children gathered around it, candles in the branches. That engraving taught Britain, and then America, what a Christmas tree was supposed to be.</p>
+  <p>The family often keeps Christmas Day itself at Sandringham. Windsor still dresses the State Apartments, and the Waterloo Chamber still knows a table laid in silver-gilt. Go for the rooms, and for the slightly dizzy feeling that a picture made in this house rearranged the winter of two continents.</p>
+</div>
+<div class="visit"><a href="https://www.rct.uk" target="_blank" rel="noopener">Visit Windsor Castle</a></div>
+
+<div class="framed" style="margin-top:60px;"><img src="castle-vaux.jpg" alt="Vaux-le-Vicomte"></div>
+<div class="chapter"><div class="num">Maincy · An hour from Paris</div><h2 style="font-size:60px;">Vaux-le-Vicomte</h2><div class="rule"></div></div>
+<div class="body-text">
+  <p>Nicolas Fouquet built Vaux-le-Vicomte between 1656 and 1661 to prove a minister could out-imagine a king. Louis Le Vau for the stone, Charles Le Brun for the paint and the gold, André Le Nôtre for the gardens that still pull the eye to a vanishing point. On 17 August 1661 he gave a fête so brilliant, Molière, a thousand fountains, supper under the sky, that Louis XIV had him arrested three weeks later, then hired the same three men to begin Versailles.</p>
+  <p>Every winter the house answers with the Grand Noël. Under the dome of the Grand Salon, a forest of firs. Fires in the great chimneys, fed with wood from the estate, so the seventeenth-century rooms are actually warm. At night the façade itself becomes the picture, and the garden takes lights. There is an ice rink if you want one. There is the building if you don&#x27;t.</p>
+  <p>It is fifty-five kilometers from Paris. That is the whole argument. The apartment in the city edits. The château, for one evening, does not. You stand in a room that once ruined a man for being too beautiful, and someone has filled it with trees.</p>
+</div>
+<div class="visit"><a href="https://vaux-le-vicomte.com" target="_blank" rel="noopener">Visit The Grand Noël</a></div>
+
+<div class="framed" style="margin-top:60px;"><img src="castle-heidelberg.jpg" alt="Heidelberg Castle"></div>
+<div class="chapter"><div class="num">Above the Neckar</div><h2 style="font-size:60px;">Heidelberg</h2><div class="rule"></div></div>
+<div class="body-text">
+  <p>The castle was begun by the Counts Palatine in the thirteenth century and enlarged by electors who wanted a Renaissance palace on a medieval spine. In 1689, during the War of the Palatine Succession, Louis XIV&#x27;s armies blew great parts of it into the view you see now. The ruin was not designed. It was suffered, and then, in the Romantic century, loved on purpose.</p>
+  <p>At Christmas the courtyard holds a market, and the town below lights the old bridge and the lanes. You go up for the cold and the height. Red sandstone, a broken wall, firs, the smell of spice if you want a cup and the option not to. The beauty is the walk between the two heights: a palace that lost a war, and a street that is very much alive.</p>
+  <p>This is the castle that teaches the difference between decorated and dressed. The stones do not wear costumes. The lights are small against them. You feel the age first, and the feast second, which is the correct order.</p>
+</div>
+<div class="visit"><a href="https://www.schloss-heidelberg.de" target="_blank" rel="noopener">Visit Heidelberg Castle</a></div>
+
+<div class="framed" style="margin-top:60px;"><img src="castle-pena.jpg" alt="Pena Palace"></div>
+<div class="chapter"><div class="num">Sintra · Forty minutes above Lisbon</div><h2 style="font-size:60px;">Pena</h2><div class="rule"></div></div>
+<div class="body-text">
+  <p>The hill already had a monastery. Hieronymite monks were here from the sixteenth century until the house was left in ruins, badly hurt by the earthquake of 1755 and by the end of religious orders in 1834. Ferdinand II, Ferdinand of Saxe-Coburg-Gotha, king-consort to Maria II, took the ruin and, through the 1840s and after, built a palace that refuses to be one color. Red clock tower. Yellow walls. A drawbridge. A Romantic mind let loose on Portuguese stone.</p>
+  <p>Pena does not need a shop-window of tinsel, and it is more honest not to pretend it wears one. In December the mist does the decorating. You go up in the late light, when the Atlantic is still in the air and Lisbon is a pale idea below. The town of Sintra takes the lights. The palace takes the cloud.</p>
+  <p>I love it because a German prince stood on a Portuguese hill and decided the view was not enough. He added a dream. That is the same impulse as a wreath on a serious door: the house was already beautiful. Someone loved it enough to say so.</p>
+</div>
+<div class="visit"><a href="https://www.parquesdesintra.pt" target="_blank" rel="noopener">Visit Park and Palace of Pena</a></div>
+
+<div class="framed" style="margin-top:60px;"><img src="castle-angelo.jpg" alt="Castel Sant'Angelo"></div>
+<div class="chapter"><div class="num">The Tiber · A tomb that became a fortress</div><h2 style="font-size:60px;">Castel Sant&#x27;Angelo</h2><div class="rule"></div></div>
+<div class="body-text">
+  <p>Before it was a castle it was a grave. Hadrian began his mausoleum around 135, and Antoninus Pius finished it after the emperor&#x27;s death. The great cylinder was faced in marble then, planted with cypress, crowned with a statue of the man it held. Rome later needed a fortress more than a tomb. Popes made it a prison, a treasury, and a last door: the Passetto, the corridor back to the Vatican when the city turned dangerous.</p>
+  <p>The angel on the roof is a story about an ending. During the plague of 590, Gregory the Great saw, or was said to have seen, the archangel Michael sheathing his sword above the mausoleum, a sign the dying had stopped. The statue now standing is the eighteenth-century one. The story is older than the bronze.</p>
+  <p>At Christmas the great tree and the presepe are in the square of St. Peter. The walk I want is the bridge. Bernini designed the angels along it; his own two were later moved to safety and copies left in the weather. At dusk the castle goes dark and then gold, and the river carries whatever the city is willing to spare. You came for fish and marble. You stay because a tomb is wearing light.</p>
+</div>
+<div class="visit"><a href="https://www.castel-sant-angelo.com" target="_blank" rel="noopener">Visit Castel Sant&#x27;Angelo</a></div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="chapter"><div class="num">For the house</div><h2>The Collection</h2><div class="rule"></div>
+<div class="standfirst">With thanks to Frontgate, Perigold, and Horchow. The door, the deer, the tree, the glass.</div></div>
+<figure><img src="collection-tree.jpg" alt="A beautiful Christmas tree"><figcaption>The tree, dressed for the season</figcaption></figure>
+<div class="shop">
+  <div class="item"><div class="house">Frontgate · The Door</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">Red Magnolia Garland</a><p>A Frontgate exclusive. Radiant magnolia, berries, sugared fruit, nine feet of drama for a mantel or a stair. This is the garland I would put where a guest first looks up.</p></div>
+  <div class="item"><div class="house">Frontgate · The Door</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">Christmas Cheer Cordless Wreath with Red Bow</a><p>Red berries, and a red velvet bow lined in gold. The 24-inch carries 50 lights. The 48-inch carries 300. The smaller sizes are cordless, with a timer. This is the wreath I picture on a serious door.</p></div>
+  <div class="item"><div class="house">Frontgate · The Door</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">Majestic Holiday Wreath</a><p>Spruce, eucalyptus, juniper, green berries. Softer than the velvet-bow wreath. For the second door, or a window that should glow and not perform.</p></div>
+  <div class="item"><div class="house">Frontgate · The Door</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">9 ft. LED Giant Nutcrackers</a><p>A Frontgate exclusive. Hand-finished with metallic paints, 50 colorful lights, nine feet tall. For a covered porch, not a shelf.</p></div>
+  <div class="item"><div class="house">Frontgate · The Lawn</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">Wreath Reindeer</a><p>Cast from a hand-carved original, painted by hand, a wreath at the neck. A standing deer, and a feeding deer to keep it company. Indoor or out. This is the lawn.</p></div>
+  <div class="item"><div class="house">Frontgate · The Lawn</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">The Outdoor Lawn Edit</a><p>Regal reindeer, prancing deer, lighted soldiers, the whole approach to the house. I start here every year and then edit down. Frontgate understands the outside.</p></div>
+  <div class="item"><div class="house">Frontgate · The Table</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">Deer for the Mantel</a><p>The indoor cousins. Gold, a small wreath at the neck, standing and seated. For a mantel when the lawn deer would be too much.</p></div>
+  <div class="item"><div class="house">Frontgate · The Door</div><a href="https://www.frontgate.com" target="_blank" rel="noopener">The Garland Edit</a><p>Majestic and Christmas Cheer, for a banister that should look as considered as the door. Frontgate&#x27;s greenery, gathered in one place.</p></div>
+  <div class="item"><div class="house">Perigold · The Tree</div><a href="https://www.perigold.com" target="_blank" rel="noopener">The Half Tree</a><p>A half tree for a hall, a mirror, a room that cannot spare the floor. I would light it warm and stop.</p></div>
+  <div class="item"><div class="house">Perigold · The Tree</div><a href="https://www.perigold.com" target="_blank" rel="noopener">Glass Beaded Dimensional Tree Topper</a><p>Park Hill. A gold star of glass beads, 34 inches high. It should look like jewelry, not a craft-aisle star.</p></div>
+  <div class="item"><div class="house">Perigold · The Tree</div><a href="https://www.perigold.com" target="_blank" rel="noopener">Glass &amp; Jewel Ornament Sets</a><p>Mercury, jewel tone, and blown glass, bought as sets. Not one sad ball at a time. This is the Perigold hunt I actually enjoy.</p></div>
+  <div class="item"><div class="house">Perigold · The Door</div><a href="https://www.perigold.com" target="_blank" rel="noopener">The Entryway Set</a><p>Lighted trees, garlands, and a wreath for the door, the kind of set I hunt for here. For a stair or a pair of urns when the giant nutcrackers are already doing the drama.</p></div>
+  <div class="item"><div class="house">Horchow · The Tree</div><a href="https://www.horchow.com" target="_blank" rel="noopener">Winward Trees, Wreaths &amp; Garland</a><p>The twig pine at seven and a half feet. The Deluxe St. Catherine pre-lit wreath, 48 inches round. Horchow&#x27;s botanical house, and one of my true favorites.</p></div>
+  <div class="item"><div class="house">Horchow · The Tree</div><a href="https://www.horchow.com" target="_blank" rel="noopener">Jay Strongwater Jewels</a><p>Hand-jeweled ornaments, the annual holiday piece, a poinsettia nutcracker, a cross in crystals. Not for a crowded tree. For six perfect things, the way Paris would edit.</p></div>
+  <div class="item"><div class="house">Horchow · The Table</div><a href="https://www.horchow.com" target="_blank" rel="noopener">The Horchow Christmas House</a><p>Ribbon, glass, a carousel if I am feeling grand, dinnerware if the table needs a new season. I wander Horchow the way other people wander a city.</p></div>
+</div>
+
+<div class="chapter"><div class="num">With thanks</div><h2>Three Houses</h2><div class="rule"></div>
+<div class="standfirst">These are the doors I walk through when I want Christmas to look chosen, not assembled.</div></div>
+<div class="body-text">
+  <p style="text-align:center;"><a href="https://www.frontgate.com" target="_blank" rel="noopener" style="color:#7A5C00;">Frontgate</a>: the door, the lawn, the regiment of nutcrackers. <a href="https://www.perigold.com" target="_blank" rel="noopener" style="color:#7A5C00;">Perigold</a>: trees, glass, and the quiet objects on the table. <a href="https://www.horchow.com" target="_blank" rel="noopener" style="color:#7A5C00;">Horchow</a>: botanicals, ribbon, and the house I never get tired of.</p>
+</div>
+<div class="goldline" style="margin-top:70px;"></div>
+
+<div class="books">
+  <div class="eyebrow">The Books</div>
+  <h2 style="font-family:'Cormorant',serif; font-weight:500; font-size:68px; color:#101c30; margin-top:18px;">The Divine Table</h2>
+  <a href="https://christiannacasta.github.io/the-divine-table/" target="_blank" rel="noopener"><img src="../assets/divine-table-cover.jpg" alt="The Divine Table, the gold cover by Christianna Casta"></a>
+  <p>Wherever the table is set, the books stand with it. Dawn, Dream Path to the Sun, and World Nectar. More than one hundred timeless recipes, and the elixirs. The gold cover opens the door.</p>
+  <div class="visit"><a href="https://christiannacasta.github.io/the-divine-table/" target="_blank" rel="noopener">Open the Books</a></div>
+</div>
+<div class="goldline"></div>
+
+<div class="closing">
+  <div class="tag">A Hug in a Bowl. Love, served daily.</div>
+  <div class="name">Christianna Casta · The Casta Effect</div>
+</div>
+<div class="footer">
+  <div class="tag">A Hug in a Bowl. Love, served daily.</div>
+  <div class="copy">© 2026 Christianna Casta · The Casta Effect</div>
+</div>
+
+<script>
+(function(){
+  var tracks = ['../assets/carol-angels.mp3','../assets/carol-hark.mp3','../assets/carol-silent-night.mp3'];
+  var i = 0, audio = null, playing = false;
+  var btn = document.getElementById('musicBtn');
+  function play(idx){
+    i = idx;
+    audio = new Audio(tracks[i]);
+    audio.addEventListener('ended', function(){ play((i+1) % tracks.length); });
+    audio.play();
+  }
+  btn.addEventListener('click', function(){
+    if(!playing){ play(0); playing = true; btn.textContent = 'Music Playing · Tap to Stop'; }
+    else { if(audio){ audio.pause(); audio = null; } playing = false; btn.textContent = 'Play Christmas Music'; }
+  });
+})();
+</script>
+</body>
+</html>
